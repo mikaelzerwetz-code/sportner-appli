@@ -5,7 +5,11 @@ import { ChooseDateModal } from '@/components/discover/ChooseDateModal';
 import { DistanceFilterSheet } from '@/components/discover/DistanceFilterSheet';
 import { FilterSheet } from '@/components/discover/FilterSheet';
 import { LevelFilterSheet } from '@/components/discover/LevelFilterSheet';
-import { MoreFiltersSheet, type Gender, type PracticeIntent } from '@/components/discover/MoreFiltersSheet';
+import {
+  MoreFiltersSheet,
+  type Gender,
+  type PracticeIntent,
+} from '@/components/discover/MoreFiltersSheet';
 import { brand } from '@/constants/brand';
 import { WHEN_OPTIONS } from '@/lib/discoverMockData';
 import { SPORT_CATEGORIES, SPORTS_CATALOG } from '@/lib/sportsCatalog';
@@ -49,7 +53,11 @@ type QuickFiltersProps = {
   availableFilters?: FilterKey[];
 };
 
-export function QuickFilters({ value, onChange, availableFilters = ALL_FILTERS }: QuickFiltersProps) {
+export function QuickFilters({
+  value,
+  onChange,
+  availableFilters = ALL_FILTERS,
+}: QuickFiltersProps) {
   const [activeSheet, setActiveSheet] = useState<FilterKey | 'more' | null>(null);
   const [chooseDateVisible, setChooseDateVisible] = useState(false);
   const [sportQuery, setSportQuery] = useState('');
@@ -61,7 +69,8 @@ export function QuickFilters({ value, onChange, availableFilters = ALL_FILTERS }
     const normalizedQuery = sportQuery.trim().toLowerCase();
     const filtered = SPORTS_CATALOG.filter((sport) => {
       const matchesCategory = sportCategory === ALL_CATEGORIES || sport.category === sportCategory;
-      const matchesQuery = normalizedQuery.length === 0 || sport.name.toLowerCase().includes(normalizedQuery);
+      const matchesQuery =
+        normalizedQuery.length === 0 || sport.name.toLowerCase().includes(normalizedQuery);
       return matchesCategory && matchesQuery;
     });
     return SPORT_CATEGORIES.map((category) => ({
@@ -79,7 +88,9 @@ export function QuickFilters({ value, onChange, availableFilters = ALL_FILTERS }
   })();
 
   const distanceLabel = value.distance != null ? `≤ ${value.distance} km` : 'Distance';
-  const levelLabel = value.levelRange ? `Niv. ${value.levelRange.min}–${value.levelRange.max}` : 'Niveau';
+  const levelLabel = value.levelRange
+    ? `Niv. ${value.levelRange.min}–${value.levelRange.max}`
+    : 'Niveau';
 
   const moreFiltersCount =
     (value.ageRange ? 1 : 0) +
@@ -90,7 +101,11 @@ export function QuickFilters({ value, onChange, availableFilters = ALL_FILTERS }
 
   return (
     <>
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.list}>
+      <ScrollView
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        contentContainerStyle={styles.list}
+      >
         {availableFilters.includes('sport') ? (
           <FilterChip
             label={value.sport ?? 'Sport'}
@@ -116,7 +131,11 @@ export function QuickFilters({ value, onChange, availableFilters = ALL_FILTERS }
         ) : null}
 
         {availableFilters.includes('level') ? (
-          <FilterChip label={levelLabel} active={Boolean(value.levelRange)} onPress={() => setActiveSheet('level')} />
+          <FilterChip
+            label={levelLabel}
+            active={Boolean(value.levelRange)}
+            onPress={() => setActiveSheet('level')}
+          />
         ) : null}
 
         <FilterChip
@@ -272,7 +291,13 @@ export function QuickFilters({ value, onChange, availableFilters = ALL_FILTERS }
           onChange({ ...value, ageRange, gender, practiceIntent, verifiedOnly })
         }
         onClearAll={() =>
-          onChange({ ...value, ageRange: null, gender: null, practiceIntent: null, verifiedOnly: false })
+          onChange({
+            ...value,
+            ageRange: null,
+            gender: null,
+            practiceIntent: null,
+            verifiedOnly: false,
+          })
         }
       />
     </>

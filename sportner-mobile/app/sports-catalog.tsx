@@ -27,8 +27,10 @@ export default function SportsCatalogScreen() {
     const normalizedQuery = query.trim().toLowerCase();
 
     const filtered = SPORTS_CATALOG.filter((sport) => {
-      const matchesCategory = selectedCategory === ALL_CATEGORIES || sport.category === selectedCategory;
-      const matchesQuery = normalizedQuery.length === 0 || sport.name.toLowerCase().includes(normalizedQuery);
+      const matchesCategory =
+        selectedCategory === ALL_CATEGORIES || sport.category === selectedCategory;
+      const matchesQuery =
+        normalizedQuery.length === 0 || sport.name.toLowerCase().includes(normalizedQuery);
       return matchesCategory && matchesQuery;
     });
 
@@ -42,7 +44,11 @@ export default function SportsCatalogScreen() {
     <SafeAreaView style={styles.container}>
       <View style={styles.header}>
         <Text style={styles.headerTitle}>Tous les sports</Text>
-        <TouchableOpacity style={styles.closeButton} activeOpacity={0.8} onPress={() => router.back()}>
+        <TouchableOpacity
+          style={styles.closeButton}
+          activeOpacity={0.8}
+          onPress={() => router.back()}
+        >
           <Text style={styles.closeButtonText}>×</Text>
         </TouchableOpacity>
       </View>
@@ -110,7 +116,11 @@ export default function SportsCatalogScreen() {
 
       {selectedSportId ? (
         <View style={styles.confirmBar}>
-          <TouchableOpacity style={styles.confirmButton} activeOpacity={0.85} onPress={() => router.back()}>
+          <TouchableOpacity
+            style={styles.confirmButton}
+            activeOpacity={0.85}
+            onPress={() => router.back()}
+          >
             <Text style={styles.confirmButtonText}>Confirmer</Text>
           </TouchableOpacity>
         </View>

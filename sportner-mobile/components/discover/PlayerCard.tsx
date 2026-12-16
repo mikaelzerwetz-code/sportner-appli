@@ -1,4 +1,12 @@
-import { Alert, Image, StyleSheet, Text, TouchableOpacity, View, type ImageSourcePropType } from 'react-native';
+import {
+  Alert,
+  Image,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+  type ImageSourcePropType,
+} from 'react-native';
 
 import { brand } from '@/constants/brand';
 import type { NearbyPlayer } from '@/types/home';
@@ -25,7 +33,10 @@ export function PlayerCard({ player }: PlayerCardProps) {
       style={styles.card}
       activeOpacity={0.85}
       onPress={() =>
-        Alert.alert('Bientôt disponible', 'La fiche profil complète arrive avec la connexion Supabase.')
+        Alert.alert(
+          'Bientôt disponible',
+          'La fiche profil complète arrive avec la connexion Supabase.',
+        )
       }
     >
       <View style={styles.photo}>

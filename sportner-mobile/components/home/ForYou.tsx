@@ -48,7 +48,7 @@ export function ForYou({ items }: ForYouProps) {
 
               <Text style={styles.playerLink}>Voir le profil →</Text>
             </TouchableOpacity>
-          )
+          ),
         )}
       </View>
 

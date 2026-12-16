@@ -30,7 +30,7 @@ type MapPreviewProps = {
  */
 export function MapPreview({ sessions, players, coaches }: MapPreviewProps) {
   const [activeCategories, setActiveCategories] = useState<Set<MapCategory>>(
-    () => new Set<MapCategory>(['sessions', 'clubs'])
+    () => new Set<MapCategory>(['sessions', 'clubs']),
   );
 
   const toggleCategory = (key: MapCategory) => {
@@ -46,7 +46,7 @@ export function MapPreview({ sessions, players, coaches }: MapPreviewProps) {
   };
 
   const showComingSoonCategories = ['infrastructures', 'clubs'].some((key) =>
-    activeCategories.has(key as MapCategory)
+    activeCategories.has(key as MapCategory),
   );
 
   return (

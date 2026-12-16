@@ -7,7 +7,11 @@ import { EmptyState } from '@/components/discover/EmptyState';
 import { MapPreview } from '@/components/discover/MapPreview';
 import { ModeSwitcher } from '@/components/discover/ModeSwitcher';
 import { PlayerCard } from '@/components/discover/PlayerCard';
-import { EMPTY_QUICK_FILTERS, QuickFilters, type QuickFiltersValue } from '@/components/discover/QuickFilters';
+import {
+  EMPTY_QUICK_FILTERS,
+  QuickFilters,
+  type QuickFiltersValue,
+} from '@/components/discover/QuickFilters';
 import { SearchBar } from '@/components/discover/SearchBar';
 import { SessionCard } from '@/components/discover/SessionCard';
 import { brand } from '@/constants/brand';
@@ -23,7 +27,11 @@ import type { DiscoverMode, DiscoverWhenIntent } from '@/types/discover';
  * dessus, et on ne filtre pas au-delà (comme pour les autres intentions
  * non gérées explicitement) plutôt que de vider la liste sans raison réelle.
  */
-function matchesWhenIntent(availability: string, intent: DiscoverWhenIntent, customDate: Date | null): boolean {
+function matchesWhenIntent(
+  availability: string,
+  intent: DiscoverWhenIntent,
+  customDate: Date | null,
+): boolean {
   const text = availability.toLowerCase();
   const matchesToday = text.includes('ce soir') || text.includes('maintenant');
   const matchesTomorrow = text.includes('demain');
@@ -41,7 +49,10 @@ function matchesWhenIntent(availability: string, intent: DiscoverWhenIntent, cus
 }
 
 /** Même principe que matchesWhenIntent, appliqué aux sessions (qui ont une timeframe explicite). */
-function whenIntentToSessionTimeframe(intent: DiscoverWhenIntent, customDate: Date | null): SessionTimeframe {
+function whenIntentToSessionTimeframe(
+  intent: DiscoverWhenIntent,
+  customDate: Date | null,
+): SessionTimeframe {
   if (intent === 'today') return 'today';
   if (intent === 'tomorrow') return 'tomorrow';
 
@@ -82,7 +93,10 @@ export default function DiscoverScreen() {
     return DISCOVER_PLAYERS.filter((player) => {
       if (filters.sport && player.sport !== filters.sport) return false;
       if (filters.distance != null && player.distanceKm > filters.distance) return false;
-      if (filters.levelRange && (player.level < filters.levelRange.min || player.level > filters.levelRange.max)) {
+      if (
+        filters.levelRange &&
+        (player.level < filters.levelRange.min || player.level > filters.levelRange.max)
+      ) {
         return false;
       }
       if (filters.ageRange) {
@@ -93,10 +107,16 @@ export default function DiscoverScreen() {
       if (filters.gender && player.gender !== filters.gender) return false;
       if (filters.practiceIntent && player.practiceIntent !== filters.practiceIntent) return false;
       if (filters.verifiedOnly && !player.isVerified) return false;
-      if (filters.timeIntent && !matchesWhenIntent(player.availability, filters.timeIntent, customDate)) {
+      if (
+        filters.timeIntent &&
+        !matchesWhenIntent(player.availability, filters.timeIntent, customDate)
+      ) {
         return false;
       }
-      if (normalizedQuery && !`${player.name} ${player.sport}`.toLowerCase().includes(normalizedQuery)) {
+      if (
+        normalizedQuery &&
+        !`${player.name} ${player.sport}`.toLowerCase().includes(normalizedQuery)
+      ) {
         return false;
       }
       return true;
@@ -110,7 +130,9 @@ export default function DiscoverScreen() {
       if (sessionsTimeframe && session.timeframe !== sessionsTimeframe) return false;
       if (
         normalizedQuery &&
-        !`${session.title} ${session.sport} ${session.place}`.toLowerCase().includes(normalizedQuery)
+        !`${session.title} ${session.sport} ${session.place}`
+          .toLowerCase()
+          .includes(normalizedQuery)
       ) {
         return false;
       }
@@ -151,7 +173,9 @@ export default function DiscoverScreen() {
             <QuickFilters
               value={filters}
               onChange={setFilters}
-              availableFilters={mode === 'coaches' ? ['sport'] : ['sport', 'when', 'distance', 'level']}
+              availableFilters={
+                mode === 'coaches' ? ['sport'] : ['sport', 'when', 'distance', 'level']
+              }
             />
           </View>
         ) : null}
@@ -187,7 +211,11 @@ export default function DiscoverScreen() {
           ) : null}
 
           {mode === 'map' ? (
-            <MapPreview sessions={DISCOVER_SESSIONS} players={DISCOVER_PLAYERS} coaches={DISCOVER_COACHES} />
+            <MapPreview
+              sessions={DISCOVER_SESSIONS}
+              players={DISCOVER_PLAYERS}
+              coaches={DISCOVER_COACHES}
+            />
           ) : null}
         </View>
       </ScrollView>

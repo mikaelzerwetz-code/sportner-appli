@@ -60,7 +60,9 @@ export function ChooseDateModal({ visible, onClose, onConfirm }: ChooseDateModal
               style={[styles.navButton, isViewingCurrentMonth && styles.navButtonDisabled]}
               activeOpacity={0.7}
               disabled={isViewingCurrentMonth}
-              onPress={() => setViewedMonth((month) => new Date(month.getFullYear(), month.getMonth() - 1, 1))}
+              onPress={() =>
+                setViewedMonth((month) => new Date(month.getFullYear(), month.getMonth() - 1, 1))
+              }
             >
               <Text style={styles.navButtonText}>‹</Text>
             </TouchableOpacity>
@@ -70,7 +72,9 @@ export function ChooseDateModal({ visible, onClose, onConfirm }: ChooseDateModal
             <TouchableOpacity
               style={styles.navButton}
               activeOpacity={0.7}
-              onPress={() => setViewedMonth((month) => new Date(month.getFullYear(), month.getMonth() + 1, 1))}
+              onPress={() =>
+                setViewedMonth((month) => new Date(month.getFullYear(), month.getMonth() + 1, 1))
+              }
             >
               <Text style={styles.navButtonText}>›</Text>
             </TouchableOpacity>

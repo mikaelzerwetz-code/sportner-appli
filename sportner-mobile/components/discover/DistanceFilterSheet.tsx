@@ -28,7 +28,13 @@ const DEFAULT_KM = 10;
  * Le champ ville est donc un état prêt pour un futur geocoding réel, sans
  * simuler une recherche qui n'existe pas.
  */
-export function DistanceFilterSheet({ visible, value, onClose, onApply, onClear }: DistanceFilterSheetProps) {
+export function DistanceFilterSheet({
+  visible,
+  value,
+  onClose,
+  onApply,
+  onClear,
+}: DistanceFilterSheetProps) {
   const [draftKm, setDraftKm] = useState(value ?? DEFAULT_KM);
   const [origin, setOrigin] = useState<DistanceOrigin>('me');
   const [city, setCity] = useState('');

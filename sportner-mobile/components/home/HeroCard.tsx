@@ -64,7 +64,11 @@ export function HeroCard({ user, imageSource }: HeroCardProps) {
           <Text style={styles.headlineAccent}>aujourd’hui ?</Text>
         </Text>
 
-        <TouchableOpacity style={styles.cta} activeOpacity={0.85} onPress={() => router.push('/decouvrir')}>
+        <TouchableOpacity
+          style={styles.cta}
+          activeOpacity={0.85}
+          onPress={() => router.push('/decouvrir')}
+        >
           <Text style={styles.ctaText}>Trouver un partenaire →</Text>
         </TouchableOpacity>
       </View>

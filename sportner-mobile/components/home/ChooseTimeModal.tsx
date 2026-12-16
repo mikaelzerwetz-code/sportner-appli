@@ -116,7 +116,11 @@ export function ChooseTimeModal({ visible, onClose, onConfirm }: ChooseTimeModal
 
               <Text style={styles.monthLabel}>{formatMonthLabel(viewedMonth)}</Text>
 
-              <TouchableOpacity style={styles.navButton} activeOpacity={0.7} onPress={handleNextMonth}>
+              <TouchableOpacity
+                style={styles.navButton}
+                activeOpacity={0.7}
+                onPress={handleNextMonth}
+              >
                 <Text style={styles.navButtonText}>›</Text>
               </TouchableOpacity>
             </View>
@@ -184,7 +188,12 @@ export function ChooseTimeModal({ visible, onClose, onConfirm }: ChooseTimeModal
                         activeOpacity={0.8}
                         onPress={() => handleSelectPeriod(period.key)}
                       >
-                        <Text style={[styles.periodChipText, isSelected && styles.periodChipTextSelected]}>
+                        <Text
+                          style={[
+                            styles.periodChipText,
+                            isSelected && styles.periodChipTextSelected,
+                          ]}
+                        >
                           {period.label}
                         </Text>
                       </TouchableOpacity>
@@ -208,7 +217,10 @@ export function ChooseTimeModal({ visible, onClose, onConfirm }: ChooseTimeModal
                         onPress={() => handleSelectPreciseTime(time)}
                       >
                         <Text
-                          style={[styles.timeSlotChipText, isSelected && styles.timeSlotChipTextSelected]}
+                          style={[
+                            styles.timeSlotChipText,
+                            isSelected && styles.timeSlotChipTextSelected,
+                          ]}
                         >
                           {formatPreciseTime(time)}
                         </Text>

@@ -43,11 +43,16 @@ export function TimeFilter({ onChange }: TimeFilterProps) {
     <View style={styles.container}>
       <SectionTitle title="Quand veux-tu bouger ?" />
 
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.list}>
+      <ScrollView
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        contentContainerStyle={styles.list}
+      >
         {TIME_INTENT_OPTIONS.map((option) => {
           const isActive = option.key === selected;
           const isCustomWithSelection = option.key === 'custom' && Boolean(customSelection);
-          const label = isCustomWithSelection && customSelection ? customSelection.label : option.label;
+          const label =
+            isCustomWithSelection && customSelection ? customSelection.label : option.label;
 
           return (
             <TouchableOpacity

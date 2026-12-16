@@ -1,5 +1,13 @@
 import { useRouter } from 'expo-router';
-import { Image, ScrollView, StyleSheet, Text, TouchableOpacity, View, type ImageSourcePropType } from 'react-native';
+import {
+  Image,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+  type ImageSourcePropType,
+} from 'react-native';
 
 import { brand } from '@/constants/brand';
 import type { NearbyPlayer } from '@/types/home';
@@ -31,12 +39,20 @@ export function ForYouCarousel({ players }: ForYouCarouselProps) {
         </TouchableOpacity>
       </View>
 
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.list}>
+      <ScrollView
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        contentContainerStyle={styles.list}
+      >
         {players.map((player) => (
           <View key={player.id} style={styles.card}>
             <View style={styles.photo}>
               {PLAYER_PHOTOS[player.id] ? (
-                <Image source={PLAYER_PHOTOS[player.id]} style={styles.photoImage} resizeMode="cover" />
+                <Image
+                  source={PLAYER_PHOTOS[player.id]}
+                  style={styles.photoImage}
+                  resizeMode="cover"
+                />
               ) : (
                 <Text style={styles.photoInitial}>{player.name.charAt(0)}</Text>
               )}

@@ -26,14 +26,19 @@ export function CoachCard({ coach }: CoachCardProps) {
 
       <View style={styles.footerRow}>
         <Text style={styles.price}>{coach.priceIndicative ?? 'Tarif à venir'}</Text>
-        <Text style={styles.rating}>{coach.rating ? `★ ${coach.rating.toFixed(1)}` : 'Avis à venir'}</Text>
+        <Text style={styles.rating}>
+          {coach.rating ? `★ ${coach.rating.toFixed(1)}` : 'Avis à venir'}
+        </Text>
       </View>
 
       <TouchableOpacity
         style={styles.button}
         activeOpacity={0.85}
         onPress={() =>
-          Alert.alert('Bientôt disponible', 'La fiche coach complète arrive avec la connexion Supabase.')
+          Alert.alert(
+            'Bientôt disponible',
+            'La fiche coach complète arrive avec la connexion Supabase.',
+          )
         }
       >
         <Text style={styles.buttonText}>Voir le profil</Text>

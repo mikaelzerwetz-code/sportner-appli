@@ -18,7 +18,13 @@ const MIN_LEVEL = 1;
 const MAX_LEVEL = 10;
 const DEFAULT_RANGE: NumericRange = { min: MIN_LEVEL, max: MAX_LEVEL };
 
-export function LevelFilterSheet({ visible, value, onClose, onApply, onClear }: LevelFilterSheetProps) {
+export function LevelFilterSheet({
+  visible,
+  value,
+  onClose,
+  onApply,
+  onClear,
+}: LevelFilterSheetProps) {
   const [draftMin, setDraftMin] = useState(value?.min ?? DEFAULT_RANGE.min);
   const [draftMax, setDraftMax] = useState(value?.max ?? DEFAULT_RANGE.max);
 

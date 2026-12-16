@@ -16,7 +16,8 @@ export function TodayForYou({ recommendation, session }: TodayForYouProps) {
 
       <View style={styles.matchCard}>
         <Text style={styles.matchTitle}>
-          {recommendation.matchCount} joueurs de {recommendation.sportName} disponibles {recommendation.availability}
+          {recommendation.matchCount} joueurs de {recommendation.sportName} disponibles{' '}
+          {recommendation.availability}
         </Text>
         <Text style={styles.matchDescription}>
           Niveau {recommendation.levelRange} · moins de {recommendation.maxDistanceKm} km

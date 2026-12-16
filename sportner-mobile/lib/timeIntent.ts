@@ -65,7 +65,20 @@ export function formatShortDateLabel(date: Date): string {
   return `${WEEKDAYS_SHORT[date.getDay()]} ${date.getDate()}`;
 }
 
-const MONTHS_SHORT = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
+const MONTHS_SHORT = [
+  'janv.',
+  'févr.',
+  'mars',
+  'avr.',
+  'mai',
+  'juin',
+  'juil.',
+  'août',
+  'sept.',
+  'oct.',
+  'nov.',
+  'déc.',
+];
 
 /** "14 sept." — utilisé par le chip du filtre "Quand ?" de Découvrir une fois une date choisie. */
 export function formatShortDayMonth(date: Date): string {

@@ -20,7 +20,7 @@ type MoreFiltersSheetProps = {
     ageRange: NumericRange | null,
     gender: Gender | null,
     practiceIntent: PracticeIntent | null,
-    verifiedOnly: boolean
+    verifiedOnly: boolean,
   ) => void;
   onClearAll: () => void;
 };
@@ -60,12 +60,20 @@ export function MoreFiltersSheet({
   const [draftMinAge, setDraftMinAge] = useState(ageRange?.min ?? DEFAULT_AGE_RANGE.min);
   const [draftMaxAge, setDraftMaxAge] = useState(ageRange?.max ?? DEFAULT_AGE_RANGE.max);
   const [draftGender, setDraftGender] = useState<Gender | 'any'>(gender ?? 'any');
-  const [draftPracticeIntent, setDraftPracticeIntent] = useState<PracticeIntent | 'any'>(practiceIntent ?? 'any');
+  const [draftPracticeIntent, setDraftPracticeIntent] = useState<PracticeIntent | 'any'>(
+    practiceIntent ?? 'any',
+  );
   const [draftVerifiedOnly, setDraftVerifiedOnly] = useState(verifiedOnly);
 
   // Réinitialise les brouillons à l'ouverture (ou si une valeur change pendant
   // que la feuille est ouverte), pendant le rendu plutôt que dans un useEffect.
-  const [prevProps, setPrevProps] = useState({ visible, ageRange, gender, practiceIntent, verifiedOnly });
+  const [prevProps, setPrevProps] = useState({
+    visible,
+    ageRange,
+    gender,
+    practiceIntent,
+    verifiedOnly,
+  });
   if (
     visible !== prevProps.visible ||
     ageRange !== prevProps.ageRange ||
@@ -129,7 +137,9 @@ export function MoreFiltersSheet({
               activeOpacity={0.8}
               onPress={() => setDraftGender(option.key)}
             >
-              <Text style={[styles.chipText, isActive && styles.chipTextActive]}>{option.label}</Text>
+              <Text style={[styles.chipText, isActive && styles.chipTextActive]}>
+                {option.label}
+              </Text>
             </TouchableOpacity>
           );
         })}
@@ -146,7 +156,9 @@ export function MoreFiltersSheet({
               activeOpacity={0.8}
               onPress={() => setDraftPracticeIntent(option.key)}
             >
-              <Text style={[styles.chipText, isActive && styles.chipTextActive]}>{option.label}</Text>
+              <Text style={[styles.chipText, isActive && styles.chipTextActive]}>
+                {option.label}
+              </Text>
             </TouchableOpacity>
           );
         })}

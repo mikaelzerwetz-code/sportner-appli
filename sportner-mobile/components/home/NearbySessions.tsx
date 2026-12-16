@@ -64,7 +64,8 @@ export function NearbySessions({ sessions, initialFilter = 'today' }: NearbySess
             <View key={session.id} style={styles.card}>
               <Text style={styles.title}>{session.title}</Text>
               <Text style={styles.time}>
-                {session.day} · {session.time} · {session.place} · {formatDistance(session.distanceKm)} km
+                {session.day} · {session.time} · {session.place} ·{' '}
+                {formatDistance(session.distanceKm)} km
               </Text>
               <Text style={styles.level}>
                 Niveau {session.levelRange} · {session.participants}

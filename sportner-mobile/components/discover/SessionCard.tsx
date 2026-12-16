@@ -26,7 +26,10 @@ export function SessionCard({ session }: SessionCardProps) {
         style={styles.button}
         activeOpacity={0.85}
         onPress={() =>
-          Alert.alert('Bientôt disponible', 'La demande pour rejoindre une session arrive avec le backend.')
+          Alert.alert(
+            'Bientôt disponible',
+            'La demande pour rejoindre une session arrive avec le backend.',
+          )
         }
       >
         <Text style={styles.buttonText}>Rejoindre</Text>
