@@ -9,7 +9,9 @@ import {
   type ImageSourcePropType,
 } from 'react-native';
 
+import { MapPin } from '@/components/icons';
 import { brand } from '@/constants/brand';
+import { ICON_STROKE_WIDTH, iconColor, iconSize } from '@/constants/icons';
 import type { NearbyPlayer } from '@/types/home';
 
 type ForYouCarouselProps = {
@@ -63,7 +65,14 @@ export function ForYouCarousel({ players }: ForYouCarouselProps) {
               <Text style={styles.meta}>
                 {player.sport} · {player.level}/10
               </Text>
-              <Text style={styles.distance}>📍 {formatDistance(player.distanceKm)} km</Text>
+              <View style={styles.distanceRow}>
+                <MapPin
+                  size={iconSize.xs}
+                  strokeWidth={ICON_STROKE_WIDTH}
+                  color={iconColor.muted}
+                />
+                <Text style={styles.distance}>{formatDistance(player.distanceKm)} km</Text>
+              </View>
 
               <View style={styles.statusRow}>
                 <View style={styles.statusDot} />
@@ -144,11 +153,16 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     marginTop: 2,
   },
+  distanceRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 3,
+    marginTop: 2,
+  },
   distance: {
     color: brand.textMuted,
     fontSize: 11.5,
     fontWeight: '600',
-    marginTop: 2,
   },
   statusRow: {
     flexDirection: 'row',

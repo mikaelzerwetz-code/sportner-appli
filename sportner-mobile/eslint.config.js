@@ -9,6 +9,23 @@ module.exports = defineConfig([
   // Désactive les règles ESLint de mise en forme : c'est le rôle de Prettier.
   prettierConfig,
   {
+    // Icônes : passer par components/icons.ts (imports un par un, app plus légère).
+    ignores: ['components/icons.ts'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          paths: [
+            {
+              name: 'lucide-react-native',
+              message: "Importer les icônes depuis '@/components/icons' (voir CLAUDE.md).",
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
     ignores: ['dist/*', '.expo/*', 'node_modules/*'],
   },
 ]);

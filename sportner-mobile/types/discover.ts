@@ -1,6 +1,7 @@
 import type { SessionTimeframe } from '@/types/home';
 
-export type DiscoverMode = 'players' | 'sessions' | 'map' | 'coaches';
+/** Onglets de Découvrir. Carte et Coachs ont désormais leur propre onglet de navigation. */
+export type DiscoverMode = 'players' | 'sessions';
 
 /**
  * Séparé de `NearbySession` (types/home.ts) : Découvrir a besoin d'un champ

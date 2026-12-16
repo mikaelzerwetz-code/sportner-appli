@@ -1,6 +1,6 @@
 import type { QuickFiltersValue } from '@/components/discover/QuickFilters';
 import { diffInDays } from '@/lib/timeIntent';
-import type { DiscoverWhenIntent } from '@/types/discover';
+import type { Coach, DiscoverWhenIntent } from '@/types/discover';
 import type { NearbyPlayer, SessionTimeframe } from '@/types/home';
 
 /**
@@ -93,6 +93,24 @@ export function filterPlayers(
     if (
       normalizedQuery &&
       !`${player.name} ${player.sport}`.toLowerCase().includes(normalizedQuery)
+    ) {
+      return false;
+    }
+    return true;
+  });
+}
+
+/** Filtrage des coachs (onglet Coachs) : sport et recherche libre, cumulatifs. */
+export function filterCoaches(
+  coaches: Coach[],
+  sport: string | null,
+  normalizedQuery: string,
+): Coach[] {
+  return coaches.filter((coach) => {
+    if (sport && coach.sport !== sport) return false;
+    if (
+      normalizedQuery &&
+      !`${coach.name} ${coach.sport} ${coach.specialty}`.toLowerCase().includes(normalizedQuery)
     ) {
       return false;
     }

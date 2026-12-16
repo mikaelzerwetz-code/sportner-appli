@@ -8,7 +8,9 @@ import {
   type ImageSourcePropType,
 } from 'react-native';
 
+import { ArrowRight, MapPin } from '@/components/icons';
 import { brand } from '@/constants/brand';
+import { ICON_STROKE_WIDTH, iconColor, iconSize } from '@/constants/icons';
 import type { NearbyPlayer } from '@/types/home';
 
 type PlayerCardProps = {
@@ -54,14 +56,20 @@ export function PlayerCard({ player }: PlayerCardProps) {
         <Text style={styles.meta}>
           {player.sport} · Niveau {player.level}/10
         </Text>
-        <Text style={styles.distance}>📍 {formatDistance(player.distanceKm)} km</Text>
+        <View style={styles.distanceRow}>
+          <MapPin size={iconSize.xs} strokeWidth={ICON_STROKE_WIDTH} color={iconColor.muted} />
+          <Text style={styles.distance}>{formatDistance(player.distanceKm)} km</Text>
+        </View>
 
         <View style={styles.statusRow}>
           <View style={styles.statusDot} />
           <Text style={styles.statusText}>{player.availability}</Text>
         </View>
 
-        <Text style={styles.cta}>Voir le profil →</Text>
+        <View style={styles.ctaRow}>
+          <Text style={styles.cta}>Voir le profil</Text>
+          <ArrowRight size={iconSize.xs} strokeWidth={ICON_STROKE_WIDTH} color={iconColor.accent} />
+        </View>
       </View>
     </TouchableOpacity>
   );
@@ -113,11 +121,16 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     marginTop: 4,
   },
+  distanceRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    marginTop: 2,
+  },
   distance: {
     color: brand.textMuted,
     fontSize: 13,
     fontWeight: '600',
-    marginTop: 2,
   },
   statusRow: {
     flexDirection: 'row',
@@ -136,10 +149,15 @@ const styles = StyleSheet.create({
     fontSize: 12.5,
     fontWeight: '700',
   },
+  ctaRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    marginTop: 10,
+  },
   cta: {
     color: brand.accent,
     fontSize: 13,
     fontWeight: '800',
-    marginTop: 10,
   },
 });

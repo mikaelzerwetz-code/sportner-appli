@@ -1,7 +1,9 @@
 import { useState } from 'react';
 import { Modal, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
+import { ChevronLeft, ChevronRight, X } from '@/components/icons';
 import { brand } from '@/constants/brand';
+import { ICON_STROKE_WIDTH, iconColor, iconSize } from '@/constants/icons';
 import {
   CALENDAR_WEEKDAY_LETTERS,
   formatMonthLabel,
@@ -50,8 +52,13 @@ export function ChooseDateModal({ visible, onClose, onConfirm }: ChooseDateModal
         <View style={styles.sheet}>
           <View style={styles.header}>
             <Text style={styles.headerTitle}>Choisir une date</Text>
-            <TouchableOpacity style={styles.closeButton} activeOpacity={0.8} onPress={handleClose}>
-              <Text style={styles.closeButtonText}>×</Text>
+            <TouchableOpacity
+              style={styles.closeButton}
+              activeOpacity={0.8}
+              onPress={handleClose}
+              accessibilityLabel="Fermer"
+            >
+              <X size={iconSize.md} strokeWidth={ICON_STROKE_WIDTH} color={iconColor.default} />
             </TouchableOpacity>
           </View>
 
@@ -64,7 +71,11 @@ export function ChooseDateModal({ visible, onClose, onConfirm }: ChooseDateModal
                 setViewedMonth((month) => new Date(month.getFullYear(), month.getMonth() - 1, 1))
               }
             >
-              <Text style={styles.navButtonText}>‹</Text>
+              <ChevronLeft
+                size={iconSize.md}
+                strokeWidth={ICON_STROKE_WIDTH}
+                color={iconColor.default}
+              />
             </TouchableOpacity>
 
             <Text style={styles.monthLabel}>{formatMonthLabel(viewedMonth)}</Text>
@@ -76,7 +87,11 @@ export function ChooseDateModal({ visible, onClose, onConfirm }: ChooseDateModal
                 setViewedMonth((month) => new Date(month.getFullYear(), month.getMonth() + 1, 1))
               }
             >
-              <Text style={styles.navButtonText}>›</Text>
+              <ChevronRight
+                size={iconSize.md}
+                strokeWidth={ICON_STROKE_WIDTH}
+                color={iconColor.default}
+              />
             </TouchableOpacity>
           </View>
 
@@ -177,12 +192,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  closeButtonText: {
-    color: brand.text,
-    fontSize: 17,
-    fontWeight: '700',
-    lineHeight: 19,
-  },
   calendarHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -199,11 +208,6 @@ const styles = StyleSheet.create({
   },
   navButtonDisabled: {
     opacity: 0.3,
-  },
-  navButtonText: {
-    color: brand.text,
-    fontSize: 16,
-    fontWeight: '800',
   },
   monthLabel: {
     color: brand.text,

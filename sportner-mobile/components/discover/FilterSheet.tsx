@@ -1,7 +1,9 @@
 import type { ReactNode } from 'react';
 import { Modal, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
+import { X } from '@/components/icons';
 import { brand } from '@/constants/brand';
+import { ICON_STROKE_WIDTH, iconColor, iconSize } from '@/constants/icons';
 
 type FilterSheetProps = {
   visible: boolean;
@@ -18,8 +20,13 @@ export function FilterSheet({ visible, title, onClose, children }: FilterSheetPr
         <View style={styles.sheet}>
           <View style={styles.header}>
             <Text style={styles.headerTitle}>{title}</Text>
-            <TouchableOpacity style={styles.closeButton} activeOpacity={0.8} onPress={onClose}>
-              <Text style={styles.closeButtonText}>×</Text>
+            <TouchableOpacity
+              style={styles.closeButton}
+              activeOpacity={0.8}
+              onPress={onClose}
+              accessibilityLabel="Fermer"
+            >
+              <X size={iconSize.md} strokeWidth={ICON_STROKE_WIDTH} color={iconColor.default} />
             </TouchableOpacity>
           </View>
 
@@ -63,11 +70,5 @@ const styles = StyleSheet.create({
     backgroundColor: brand.surfaceMuted,
     alignItems: 'center',
     justifyContent: 'center',
-  },
-  closeButtonText: {
-    color: brand.text,
-    fontSize: 17,
-    fontWeight: '700',
-    lineHeight: 19,
   },
 });

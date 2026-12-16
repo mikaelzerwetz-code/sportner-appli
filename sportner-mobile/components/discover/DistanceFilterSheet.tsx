@@ -3,7 +3,9 @@ import { useState } from 'react';
 import { StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 
 import { FilterSheet } from '@/components/discover/FilterSheet';
+import { LocateFixed, MapPin } from '@/components/icons';
 import { brand } from '@/constants/brand';
+import { ICON_STROKE_WIDTH, iconColor, iconSize } from '@/constants/icons';
 
 type DistanceOrigin = 'me' | 'city';
 
@@ -59,7 +61,8 @@ export function DistanceFilterSheet({
         activeOpacity={0.8}
         onPress={() => setOrigin('me')}
       >
-        <Text style={styles.originText}>📍 Autour de moi</Text>
+        <LocateFixed size={iconSize.sm} strokeWidth={ICON_STROKE_WIDTH} color={iconColor.default} />
+        <Text style={styles.originText}>Autour de moi</Text>
       </TouchableOpacity>
 
       <TouchableOpacity
@@ -67,6 +70,7 @@ export function DistanceFilterSheet({
         activeOpacity={0.8}
         onPress={() => setOrigin('city')}
       >
+        <MapPin size={iconSize.sm} strokeWidth={ICON_STROKE_WIDTH} color={iconColor.default} />
         <Text style={styles.originText}>Choisir une ville</Text>
       </TouchableOpacity>
 
@@ -131,6 +135,9 @@ export function DistanceFilterSheet({
 
 const styles = StyleSheet.create({
   originRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
     backgroundColor: brand.surfaceMuted,
     borderRadius: 14,
     paddingHorizontal: 16,

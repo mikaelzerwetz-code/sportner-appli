@@ -6,8 +6,6 @@ import type { DiscoverMode } from '@/types/discover';
 const MODES: { key: DiscoverMode; label: string }[] = [
   { key: 'players', label: 'Sportifs' },
   { key: 'sessions', label: 'Sessions' },
-  { key: 'map', label: 'Carte' },
-  { key: 'coaches', label: 'Coachs' },
 ];
 
 type ModeSwitcherProps = {
@@ -38,11 +36,15 @@ export function ModeSwitcher({ value, onChange }: ModeSwitcherProps) {
 const styles = StyleSheet.create({
   container: {
     flexDirection: 'row',
-    gap: 8,
+    gap: 6,
     marginTop: 16,
+    padding: 4,
+    borderRadius: 24,
+    backgroundColor: brand.surfaceMuted,
   },
   tab: {
-    paddingHorizontal: 16,
+    flex: 1,
+    alignItems: 'center',
     paddingVertical: 9,
     borderRadius: 20,
     backgroundColor: 'transparent',

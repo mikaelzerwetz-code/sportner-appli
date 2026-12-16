@@ -1,11 +1,9 @@
 import { StatusBar } from 'expo-status-bar';
 import { useMemo, useState } from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Alert, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { CoachCard } from '@/components/discover/CoachCard';
 import { EmptyState } from '@/components/discover/EmptyState';
-import { MapPreview } from '@/components/discover/MapPreview';
 import { ModeSwitcher } from '@/components/discover/ModeSwitcher';
 import { PlayerCard } from '@/components/discover/PlayerCard';
 import {
@@ -15,8 +13,10 @@ import {
 } from '@/components/discover/QuickFilters';
 import { SearchBar } from '@/components/discover/SearchBar';
 import { SessionCard } from '@/components/discover/SessionCard';
+import { Plus } from '@/components/icons';
 import { brand } from '@/constants/brand';
-import { DISCOVER_COACHES, DISCOVER_PLAYERS, DISCOVER_SESSIONS } from '@/lib/discoverMockData';
+import { ICON_STROKE_WIDTH, iconColor, iconSize } from '@/constants/icons';
+import { DISCOVER_PLAYERS, DISCOVER_SESSIONS } from '@/lib/discoverMockData';
 import { filterPlayers, whenIntentToSessionTimeframe } from '@/lib/discoverFilters';
 import type { DiscoverMode } from '@/types/discover';
 
@@ -61,19 +61,6 @@ export default function DiscoverScreen() {
     });
   }, [filters, sessionsTimeframe, normalizedQuery]);
 
-  const filteredCoaches = useMemo(() => {
-    return DISCOVER_COACHES.filter((coach) => {
-      if (filters.sport && coach.sport !== filters.sport) return false;
-      if (
-        normalizedQuery &&
-        !`${coach.name} ${coach.sport} ${coach.specialty}`.toLowerCase().includes(normalizedQuery)
-      ) {
-        return false;
-      }
-      return true;
-    });
-  }, [filters.sport, normalizedQuery]);
-
   return (
     // Pas de marge basse : l'écran est au-dessus de la barre d'onglets, qui gère déjà cette zone.
     <SafeAreaView style={styles.container} edges={['top', 'left', 'right']}>
@@ -90,17 +77,9 @@ export default function DiscoverScreen() {
 
         <ModeSwitcher value={mode} onChange={setMode} />
 
-        {mode !== 'map' ? (
-          <View style={styles.filtersRow}>
-            <QuickFilters
-              value={filters}
-              onChange={setFilters}
-              availableFilters={
-                mode === 'coaches' ? ['sport'] : ['sport', 'when', 'distance', 'level']
-              }
-            />
-          </View>
-        ) : null}
+        <View style={styles.filtersRow}>
+          <QuickFilters value={filters} onChange={setFilters} />
+        </View>
 
         <View style={styles.content}>
           {mode === 'players' ? (
@@ -117,27 +96,33 @@ export default function DiscoverScreen() {
           ) : null}
 
           {mode === 'sessions' ? (
-            filteredSessions.length > 0 ? (
-              filteredSessions.map((session) => <SessionCard key={session.id} session={session} />)
-            ) : (
-              <EmptyState message="Aucune session trouvée" hint="Essaie d’élargir tes filtres." />
-            )
-          ) : null}
+            <>
+              <TouchableOpacity
+                style={styles.createSessionButton}
+                activeOpacity={0.85}
+                onPress={() =>
+                  Alert.alert(
+                    'Bientôt disponible',
+                    '"Créer une session" arrive prochainement dans Sportner.',
+                  )
+                }
+              >
+                <Plus
+                  size={iconSize.sm}
+                  strokeWidth={ICON_STROKE_WIDTH}
+                  color={iconColor.onAccent}
+                />
+                <Text style={styles.createSessionText}>Créer une session</Text>
+              </TouchableOpacity>
 
-          {mode === 'coaches' ? (
-            filteredCoaches.length > 0 ? (
-              filteredCoaches.map((coach) => <CoachCard key={coach.id} coach={coach} />)
-            ) : (
-              <EmptyState message="Aucun coach trouvé" hint="Essaie un autre sport." />
-            )
-          ) : null}
-
-          {mode === 'map' ? (
-            <MapPreview
-              sessions={DISCOVER_SESSIONS}
-              players={DISCOVER_PLAYERS}
-              coaches={DISCOVER_COACHES}
-            />
+              {filteredSessions.length > 0 ? (
+                filteredSessions.map((session) => (
+                  <SessionCard key={session.id} session={session} />
+                ))
+              ) : (
+                <EmptyState message="Aucune session trouvée" hint="Essaie d’élargir tes filtres." />
+              )}
+            </>
           ) : null}
         </View>
       </ScrollView>
@@ -170,5 +155,19 @@ const styles = StyleSheet.create({
   content: {
     gap: 14,
     marginTop: 18,
+  },
+  createSessionButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+    backgroundColor: brand.accent,
+    borderRadius: 16,
+    paddingVertical: 13,
+  },
+  createSessionText: {
+    color: brand.black,
+    fontSize: 14,
+    fontWeight: '800',
   },
 });

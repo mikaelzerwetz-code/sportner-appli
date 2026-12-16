@@ -1,11 +1,12 @@
 import { describe, expect, it } from '@jest/globals';
 import { EMPTY_QUICK_FILTERS, type QuickFiltersValue } from '@/components/discover/QuickFilters';
 import {
+  filterCoaches,
   filterPlayers,
   matchesWhenIntent,
   whenIntentToSessionTimeframe,
 } from '@/lib/discoverFilters';
-import { DISCOVER_PLAYERS } from '@/lib/discoverMockData';
+import { DISCOVER_COACHES, DISCOVER_PLAYERS } from '@/lib/discoverMockData';
 import type { NearbyPlayer } from '@/types/home';
 
 // Date fixe pour que les tests "Quand ?" ne dépendent pas du jour où ils tournent.
@@ -135,5 +136,19 @@ describe('whenIntentToSessionTimeframe', () => {
     expect(whenIntentToSessionTimeframe('today', null, NOW)).toBe('today');
     expect(whenIntentToSessionTimeframe('tomorrow', null, NOW)).toBe('tomorrow');
     expect(whenIntentToSessionTimeframe('custom', new Date(2026, 5, 16), NOW)).toBe('tomorrow');
+  });
+});
+
+describe('filterCoaches', () => {
+  it('sans filtre : tous les coachs', () => {
+    expect(filterCoaches(DISCOVER_COACHES, null, '')).toHaveLength(DISCOVER_COACHES.length);
+  });
+
+  it('sport et recherche se cumulent', () => {
+    expect(filterCoaches(DISCOVER_COACHES, 'Padel', '').map((c) => c.id)).toEqual(['coach-alex']);
+    expect(filterCoaches(DISCOVER_COACHES, 'Padel', 'marathon')).toEqual([]);
+    expect(filterCoaches(DISCOVER_COACHES, null, 'marathon').map((c) => c.id)).toEqual([
+      'coach-nadia',
+    ]);
   });
 });

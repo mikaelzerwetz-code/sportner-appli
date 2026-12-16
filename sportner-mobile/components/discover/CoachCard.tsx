@@ -1,6 +1,8 @@
 import { Alert, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
+import { Star } from '@/components/icons';
 import { brand } from '@/constants/brand';
+import { ICON_STROKE_WIDTH, iconColor, iconSize } from '@/constants/icons';
 import type { Coach } from '@/types/discover';
 
 type CoachCardProps = {
@@ -26,9 +28,14 @@ export function CoachCard({ coach }: CoachCardProps) {
 
       <View style={styles.footerRow}>
         <Text style={styles.price}>{coach.priceIndicative ?? 'Tarif à venir'}</Text>
-        <Text style={styles.rating}>
-          {coach.rating ? `★ ${coach.rating.toFixed(1)}` : 'Avis à venir'}
-        </Text>
+        {coach.rating ? (
+          <View style={styles.ratingRow}>
+            <Star size={iconSize.xs} strokeWidth={ICON_STROKE_WIDTH} color={iconColor.muted} />
+            <Text style={styles.rating}>{coach.rating.toFixed(1)}</Text>
+          </View>
+        ) : (
+          <Text style={styles.rating}>Avis à venir</Text>
+        )}
       </View>
 
       <TouchableOpacity
@@ -106,6 +113,11 @@ const styles = StyleSheet.create({
     color: brand.text,
     fontSize: 12,
     fontWeight: '700',
+  },
+  ratingRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
   },
   rating: {
     color: brand.textMuted,

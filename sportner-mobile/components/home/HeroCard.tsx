@@ -11,7 +11,9 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { ArrowRight, Bell, MapPin } from '@/components/icons';
 import { brand } from '@/constants/brand';
+import { ICON_STROKE_WIDTH, iconColor, iconSize } from '@/constants/icons';
 import type { CurrentUser } from '@/types/home';
 
 type HeroCardProps = {
@@ -50,11 +52,18 @@ export function HeroCard({ user, imageSource }: HeroCardProps) {
           <Text style={styles.greeting}>
             {getGreeting()} {user.firstName} 👋
           </Text>
-          <Text style={styles.location}>📍 {user.city}</Text>
+          <View style={styles.locationRow}>
+            <MapPin size={iconSize.xs} strokeWidth={ICON_STROKE_WIDTH} color={iconColor.inverse} />
+            <Text style={styles.location}>{user.city}</Text>
+          </View>
         </View>
 
-        <TouchableOpacity style={styles.notifButton} activeOpacity={0.7}>
-          <Text style={styles.notifIcon}>🔔</Text>
+        <TouchableOpacity
+          style={styles.notifButton}
+          activeOpacity={0.7}
+          accessibilityLabel="Notifications"
+        >
+          <Bell size={iconSize.md} strokeWidth={ICON_STROKE_WIDTH} color={iconColor.inverse} />
         </TouchableOpacity>
       </View>
 
@@ -69,7 +78,12 @@ export function HeroCard({ user, imageSource }: HeroCardProps) {
           activeOpacity={0.85}
           onPress={() => router.push('/decouvrir')}
         >
-          <Text style={styles.ctaText}>Trouver un partenaire →</Text>
+          <Text style={styles.ctaText}>Trouver un partenaire</Text>
+          <ArrowRight
+            size={iconSize.sm}
+            strokeWidth={ICON_STROKE_WIDTH}
+            color={iconColor.onAccent}
+          />
         </TouchableOpacity>
       </View>
     </>
@@ -128,11 +142,16 @@ const styles = StyleSheet.create({
     textShadowOffset: { width: 0, height: 1 },
     textShadowRadius: 4,
   },
+  locationRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    marginTop: 3,
+  },
   location: {
     color: 'rgba(255,255,255,0.92)',
     fontSize: 13,
     fontWeight: '600',
-    marginTop: 3,
     textShadowColor: 'rgba(0,0,0,0.45)',
     textShadowOffset: { width: 0, height: 1 },
     textShadowRadius: 4,
@@ -144,9 +163,6 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(20,20,20,0.4)',
     alignItems: 'center',
     justifyContent: 'center',
-  },
-  notifIcon: {
-    fontSize: 16,
   },
   bottomContent: {
     position: 'absolute',
@@ -168,6 +184,8 @@ const styles = StyleSheet.create({
     borderRadius: 26,
     marginTop: 14,
     paddingVertical: 16,
+    flexDirection: 'row',
+    gap: 8,
     alignItems: 'center',
     justifyContent: 'center',
   },

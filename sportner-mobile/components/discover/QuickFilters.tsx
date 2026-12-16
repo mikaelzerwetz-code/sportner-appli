@@ -10,7 +10,9 @@ import {
   type Gender,
   type PracticeIntent,
 } from '@/components/discover/MoreFiltersSheet';
+import { ChevronDown, SlidersHorizontal, type LucideIcon } from '@/components/icons';
 import { brand } from '@/constants/brand';
+import { ICON_STROKE_WIDTH, iconColor, iconSize } from '@/constants/icons';
 import { WHEN_OPTIONS } from '@/lib/discoverMockData';
 import { SPORT_CATEGORIES, SPORTS_CATALOG } from '@/lib/sportsCatalog';
 import { formatShortDayMonth } from '@/lib/timeIntent';
@@ -51,12 +53,15 @@ type QuickFiltersProps = {
   value: QuickFiltersValue;
   onChange: (value: QuickFiltersValue) => void;
   availableFilters?: FilterKey[];
+  /** Puce « Filtres » (âge, genre, pratique, vérifiés : propres aux sportifs). */
+  showMoreFilters?: boolean;
 };
 
 export function QuickFilters({
   value,
   onChange,
   availableFilters = ALL_FILTERS,
+  showMoreFilters = true,
 }: QuickFiltersProps) {
   const [activeSheet, setActiveSheet] = useState<FilterKey | 'more' | null>(null);
   const [chooseDateVisible, setChooseDateVisible] = useState(false);
@@ -97,7 +102,7 @@ export function QuickFilters({
     (value.gender ? 1 : 0) +
     (value.practiceIntent ? 1 : 0) +
     (value.verifiedOnly ? 1 : 0);
-  const moreFiltersLabel = moreFiltersCount > 0 ? `+ Filtres (${moreFiltersCount})` : '+ Filtres';
+  const moreFiltersLabel = moreFiltersCount > 0 ? `Filtres (${moreFiltersCount})` : 'Filtres';
 
   return (
     <>
@@ -109,6 +114,7 @@ export function QuickFilters({
         {availableFilters.includes('sport') ? (
           <FilterChip
             label={value.sport ?? 'Sport'}
+            withChevron
             active={Boolean(value.sport)}
             onPress={() => setActiveSheet('sport')}
           />
@@ -117,6 +123,7 @@ export function QuickFilters({
         {availableFilters.includes('when') ? (
           <FilterChip
             label={timeIntentLabel}
+            withChevron
             active={Boolean(value.timeIntent)}
             onPress={() => setActiveSheet('when')}
           />
@@ -125,6 +132,7 @@ export function QuickFilters({
         {availableFilters.includes('distance') ? (
           <FilterChip
             label={distanceLabel}
+            withChevron
             active={value.distance != null}
             onPress={() => setActiveSheet('distance')}
           />
@@ -133,16 +141,20 @@ export function QuickFilters({
         {availableFilters.includes('level') ? (
           <FilterChip
             label={levelLabel}
+            withChevron
             active={Boolean(value.levelRange)}
             onPress={() => setActiveSheet('level')}
           />
         ) : null}
 
-        <FilterChip
-          label={moreFiltersLabel}
-          active={moreFiltersCount > 0}
-          onPress={() => setActiveSheet('more')}
-        />
+        {showMoreFilters ? (
+          <FilterChip
+            label={moreFiltersLabel}
+            active={moreFiltersCount > 0}
+            LeadingIcon={SlidersHorizontal}
+            onPress={() => setActiveSheet('more')}
+          />
+        ) : null}
       </ScrollView>
 
       <FilterSheet visible={activeSheet === 'sport'} title="Filtrer par sport" onClose={closeSheet}>
@@ -308,16 +320,27 @@ type FilterChipProps = {
   label: string;
   active: boolean;
   onPress: () => void;
+  /** Icône avant le libellé (puce « Filtres »). */
+  LeadingIcon?: LucideIcon;
+  /** Petite flèche après le libellé : la puce ouvre une liste de choix. */
+  withChevron?: boolean;
 };
 
-function FilterChip({ label, active, onPress }: FilterChipProps) {
+function FilterChip({ label, active, onPress, LeadingIcon, withChevron }: FilterChipProps) {
+  const contentColor = active ? iconColor.onAccent : iconColor.muted;
   return (
     <TouchableOpacity
       style={[styles.chip, active && styles.chipActive]}
       activeOpacity={0.8}
       onPress={onPress}
     >
+      {LeadingIcon ? (
+        <LeadingIcon size={iconSize.xs} strokeWidth={ICON_STROKE_WIDTH} color={contentColor} />
+      ) : null}
       <Text style={[styles.chipText, active && styles.chipTextActive]}>{label}</Text>
+      {withChevron ? (
+        <ChevronDown size={iconSize.xs} strokeWidth={ICON_STROKE_WIDTH} color={contentColor} />
+      ) : null}
     </TouchableOpacity>
   );
 }
@@ -328,6 +351,9 @@ const styles = StyleSheet.create({
     paddingRight: 8,
   },
   chip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
     backgroundColor: brand.surfaceMuted,
     borderRadius: 20,
     paddingHorizontal: 14,

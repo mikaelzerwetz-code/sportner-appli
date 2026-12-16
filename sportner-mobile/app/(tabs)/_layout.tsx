@@ -1,93 +1,75 @@
 import { Tabs } from 'expo-router';
-import { Alert, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { Compass, Dumbbell, House, MapIcon, UserRound } from '@/components/icons';
+import { TAB_BAR_CONTENT_HEIGHT, TabBarButton } from '@/components/navigation/TabBarButton';
 import { brand } from '@/constants/brand';
 
 /**
- * Bouton central "+" : pas encore de flux de création réel, donc on
- * remplace la navigation par défaut (qui pointerait vers l'écran Messages)
- * par un signal explicite plutôt que d'inventer un faux comportement.
- * La route Messages elle-même reste intacte et joignable ailleurs
- * (router.push('/messages')) — seul son bouton dans la barre change de rôle.
- * Props typées `any` : le type `BottomTabBarButtonProps` n'est pas exposé
- * publiquement par expo-router (vendorisé en interne).
+ * Barre de navigation principale : Accueil · Découvrir · Carte · Coachs · Profil.
+ *
+ * Les routes `clubs` et `messages` restent dans le projet (code conservé, à
+ * replacer plus tard dans l'app) mais sont masquées de la barre (`href: null`).
  */
-function CenterActionButton(props: any) {
-  return (
-    <TouchableOpacity
-      {...props}
-      style={[props.style, styles.centerButtonWrapper]}
-      activeOpacity={0.85}
-      onPress={() =>
-        Alert.alert('Bientôt disponible', 'La création rapide arrive prochainement dans Sportner.')
-      }
-    >
-      <View style={styles.centerButton}>
-        <Text style={styles.centerButtonText}>+</Text>
-      </View>
-    </TouchableOpacity>
-  );
-}
-
 export default function TabsLayout() {
+  const insets = useSafeAreaInsets();
+
   return (
     <Tabs
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: brand.accent,
-        tabBarInactiveTintColor: brand.textMuted,
         tabBarStyle: {
           backgroundColor: brand.surface,
           borderTopWidth: 1,
           borderTopColor: brand.border,
-          height: 68,
-          paddingTop: 8,
-          paddingBottom: 10,
-        },
-        tabBarLabelStyle: {
-          fontSize: 11,
-          fontWeight: '700',
+          // Hauteur fixe + marge Safe Area (barre d'accueil iPhone, navigation gestuelle Android).
+          height: TAB_BAR_CONTENT_HEIGHT + insets.bottom,
+          paddingTop: 0,
+          paddingBottom: insets.bottom,
         },
       }}
     >
-      <Tabs.Screen name="index" options={{ title: 'Accueil' }} />
-      <Tabs.Screen name="decouvrir" options={{ title: 'Découvrir' }} />
       <Tabs.Screen
-        name="messages"
+        name="index"
         options={{
-          title: '',
-          tabBarButton: CenterActionButton,
+          title: 'Accueil',
+          tabBarButton: (props) => <TabBarButton {...props} label="Accueil" Icon={House} />,
         }}
       />
-      <Tabs.Screen name="clubs" options={{ title: 'Clubs' }} />
-      <Tabs.Screen name="profil" options={{ title: 'Profil' }} />
+      <Tabs.Screen
+        name="decouvrir"
+        options={{
+          title: 'Découvrir',
+          tabBarButton: (props) => <TabBarButton {...props} label="Découvrir" Icon={Compass} />,
+        }}
+      />
+      <Tabs.Screen
+        name="carte"
+        options={{
+          title: 'Carte',
+          tabBarButton: (props) => (
+            <TabBarButton {...props} label="Carte" Icon={MapIcon} variant="center" />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="coachs"
+        options={{
+          title: 'Coachs',
+          tabBarButton: (props) => <TabBarButton {...props} label="Coachs" Icon={Dumbbell} />,
+        }}
+      />
+      <Tabs.Screen
+        name="profil"
+        options={{
+          title: 'Profil',
+          tabBarButton: (props) => <TabBarButton {...props} label="Profil" Icon={UserRound} />,
+        }}
+      />
+
+      {/* Conservés mais hors de la barre de navigation. */}
+      <Tabs.Screen name="clubs" options={{ href: null }} />
+      <Tabs.Screen name="messages" options={{ href: null }} />
     </Tabs>
   );
 }
-
-const styles = StyleSheet.create({
-  centerButtonWrapper: {
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  centerButton: {
-    width: 52,
-    height: 52,
-    borderRadius: 26,
-    backgroundColor: brand.black,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginTop: -18,
-    shadowColor: '#000',
-    shadowOpacity: 0.25,
-    shadowRadius: 10,
-    shadowOffset: { width: 0, height: 4 },
-    elevation: 4,
-  },
-  centerButtonText: {
-    color: brand.accent,
-    fontSize: 26,
-    fontWeight: '700',
-    lineHeight: 28,
-  },
-});

@@ -1,19 +1,31 @@
-import { StyleSheet, Text, TextInput, View } from 'react-native';
+import { StyleSheet, TextInput, View } from 'react-native';
 
+import { Search } from '@/components/icons';
 import { brand } from '@/constants/brand';
+import { ICON_STROKE_WIDTH, iconColor, iconSize } from '@/constants/icons';
 
 type SearchBarProps = {
   value: string;
   onChangeText: (text: string) => void;
+  placeholder?: string;
 };
 
-export function SearchBar({ value, onChangeText }: SearchBarProps) {
+export function SearchBar({
+  value,
+  onChangeText,
+  placeholder = 'Sportif, sport, session, lieu…',
+}: SearchBarProps) {
   return (
     <View style={styles.container}>
-      <Text style={styles.icon}>🔍</Text>
+      <Search
+        size={iconSize.sm}
+        strokeWidth={ICON_STROKE_WIDTH}
+        color={iconColor.muted}
+        style={styles.icon}
+      />
       <TextInput
         style={styles.input}
-        placeholder="Sport, joueur, club, lieu…"
+        placeholder={placeholder}
         placeholderTextColor={brand.textMuted}
         value={value}
         onChangeText={onChangeText}
@@ -38,7 +50,6 @@ const styles = StyleSheet.create({
     elevation: 1,
   },
   icon: {
-    fontSize: 14,
     marginRight: 8,
   },
   input: {

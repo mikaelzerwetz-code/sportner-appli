@@ -4,7 +4,9 @@ import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { CoachCard } from '@/components/discover/CoachCard';
 import { PlayerCard } from '@/components/discover/PlayerCard';
 import { SessionCard } from '@/components/discover/SessionCard';
+import { MapIcon } from '@/components/icons';
 import { brand } from '@/constants/brand';
+import { ICON_STROKE_WIDTH, iconColor, iconSize } from '@/constants/icons';
 import type { Coach, DiscoverSession, MapCategory } from '@/types/discover';
 import type { NearbyPlayer } from '@/types/home';
 
@@ -52,7 +54,12 @@ export function MapPreview({ sessions, players, coaches }: MapPreviewProps) {
   return (
     <View>
       <View style={styles.placeholder}>
-        <Text style={styles.placeholderIcon}>🗺️</Text>
+        <MapIcon
+          size={iconSize.xl}
+          strokeWidth={ICON_STROKE_WIDTH}
+          color={iconColor.default}
+          style={styles.placeholderIcon}
+        />
         <Text style={styles.placeholderTitle}>Carte interactive à venir</Text>
         <Text style={styles.placeholderText}>
           L’affichage cartographique sera activé une fois un fournisseur de cartes connecté (aucune
@@ -137,7 +144,6 @@ const styles = StyleSheet.create({
     elevation: 2,
   },
   placeholderIcon: {
-    fontSize: 28,
     marginBottom: 8,
   },
   placeholderTitle: {

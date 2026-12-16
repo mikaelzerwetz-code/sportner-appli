@@ -13,10 +13,10 @@ function renderWith(partial: Partial<QuickFiltersValue>) {
   );
 }
 
-describe('Compteur « + Filtres »', () => {
-  it('sans filtre avancé : « + Filtres »', async () => {
+describe('Compteur « Filtres »', () => {
+  it('sans filtre avancé : « Filtres »', async () => {
     await renderWith({});
-    expect(screen.getByText('+ Filtres')).toBeTruthy();
+    expect(screen.getByText('Filtres')).toBeTruthy();
   });
 
   it('compte âge, genre, pratique et profils vérifiés', async () => {
@@ -26,7 +26,7 @@ describe('Compteur « + Filtres »', () => {
       practiceIntent: 'leisure',
       verifiedOnly: true,
     });
-    expect(screen.getByText('+ Filtres (4)')).toBeTruthy();
+    expect(screen.getByText('Filtres (4)')).toBeTruthy();
   });
 
   it('ignore Sport, Quand, Distance et Niveau', async () => {
@@ -37,6 +37,6 @@ describe('Compteur « + Filtres »', () => {
       levelRange: { min: 3, max: 7 },
       gender: 'male',
     });
-    expect(screen.getByText('+ Filtres (1)')).toBeTruthy();
+    expect(screen.getByText('Filtres (1)')).toBeTruthy();
   });
 });

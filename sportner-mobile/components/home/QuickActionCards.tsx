@@ -1,6 +1,8 @@
 import { Alert, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
+import { Plus, Search } from '@/components/icons';
 import { brand } from '@/constants/brand';
+import { ICON_STROKE_WIDTH, iconColor, iconSize } from '@/constants/icons';
 
 function showComingSoon(action: string) {
   Alert.alert('Bientôt disponible', `"${action}" arrive prochainement dans Sportner.`);
@@ -15,7 +17,7 @@ export function QuickActionCards() {
         onPress={() => showComingSoon('Créer une session')}
       >
         <View style={[styles.iconCircle, styles.iconCircleAccent]}>
-          <Text style={styles.iconAccentText}>+</Text>
+          <Plus size={iconSize.lg} strokeWidth={ICON_STROKE_WIDTH} color={iconColor.onAccent} />
         </View>
         <View style={styles.labelColumn}>
           <Text style={styles.labelTitle}>Créer</Text>
@@ -29,7 +31,7 @@ export function QuickActionCards() {
         onPress={() => showComingSoon('Rejoindre une session')}
       >
         <View style={[styles.iconCircle, styles.iconCircleMuted]}>
-          <Text style={styles.iconMutedText}>⌕</Text>
+          <Search size={iconSize.md} strokeWidth={ICON_STROKE_WIDTH} color={iconColor.default} />
         </View>
         <View style={styles.labelColumn}>
           <Text style={styles.labelTitle}>Rejoindre</Text>
@@ -73,17 +75,6 @@ const styles = StyleSheet.create({
   },
   iconCircleMuted: {
     backgroundColor: brand.surfaceMuted,
-  },
-  iconAccentText: {
-    color: brand.black,
-    fontSize: 22,
-    fontWeight: '800',
-    lineHeight: 24,
-  },
-  iconMutedText: {
-    color: brand.black,
-    fontSize: 18,
-    fontWeight: '800',
   },
   labelColumn: {
     flex: 1,

@@ -3,6 +3,8 @@ import { useMemo, useState } from 'react';
 import { ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { Check, X } from '@/components/icons';
+import { ICON_STROKE_WIDTH, iconSize } from '@/constants/icons';
 import { colors } from '@/constants/theme';
 import { SPORT_CATEGORIES, SPORTS_CATALOG } from '@/lib/sportsCatalog';
 import type { SportCategory } from '@/types/home';
@@ -41,8 +43,9 @@ export default function SportsCatalogScreen() {
           style={styles.closeButton}
           activeOpacity={0.8}
           onPress={() => router.back()}
+          accessibilityLabel="Fermer"
         >
-          <Text style={styles.closeButtonText}>×</Text>
+          <X size={iconSize.md} strokeWidth={ICON_STROKE_WIDTH} color={colors.text} />
         </TouchableOpacity>
       </View>
 
@@ -98,7 +101,13 @@ export default function SportsCatalogScreen() {
                     onPress={() => setSelectedSportId(sport.id)}
                   >
                     <Text style={styles.sportRowText}>{sport.name}</Text>
-                    {isSelected ? <Text style={styles.sportRowCheck}>✓</Text> : null}
+                    {isSelected ? (
+                      <Check
+                        size={iconSize.sm}
+                        strokeWidth={ICON_STROKE_WIDTH}
+                        color={colors.accentSoft}
+                      />
+                    ) : null}
                   </TouchableOpacity>
                 );
               })}
@@ -149,12 +158,6 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
     alignItems: 'center',
     justifyContent: 'center',
-  },
-  closeButtonText: {
-    color: colors.text,
-    fontSize: 18,
-    fontWeight: '700',
-    lineHeight: 20,
   },
   search: {
     backgroundColor: colors.surface,
@@ -240,11 +243,6 @@ const styles = StyleSheet.create({
     color: colors.text,
     fontSize: 14,
     fontWeight: '600',
-  },
-  sportRowCheck: {
-    color: colors.accentSoft,
-    fontSize: 16,
-    fontWeight: '800',
   },
   confirmBar: {
     position: 'absolute',
