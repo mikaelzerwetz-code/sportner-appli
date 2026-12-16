@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
 import { SectionTitle } from '@/components/home/SectionTitle';
@@ -24,9 +24,13 @@ function formatDistance(distanceKm: number) {
 export function NearbySessions({ sessions, initialFilter = 'today' }: NearbySessionsProps) {
   const [selectedFilter, setSelectedFilter] = useState<SessionTimeframe>(initialFilter);
 
-  useEffect(() => {
+  // Resynchronise la sélection quand initialFilter change, pendant le rendu
+  // plutôt que dans un useEffect.
+  const [prevInitialFilter, setPrevInitialFilter] = useState(initialFilter);
+  if (initialFilter !== prevInitialFilter) {
+    setPrevInitialFilter(initialFilter);
     setSelectedFilter(initialFilter);
-  }, [initialFilter]);
+  }
 
   const filteredSessions = sessions.filter((session) => session.timeframe === selectedFilter);
 

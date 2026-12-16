@@ -1,5 +1,5 @@
 import Slider from '@react-native-community/slider';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { StyleSheet, Switch, Text, TouchableOpacity, View } from 'react-native';
 
 import { FilterSheet } from '@/components/discover/FilterSheet';
@@ -63,7 +63,17 @@ export function MoreFiltersSheet({
   const [draftPracticeIntent, setDraftPracticeIntent] = useState<PracticeIntent | 'any'>(practiceIntent ?? 'any');
   const [draftVerifiedOnly, setDraftVerifiedOnly] = useState(verifiedOnly);
 
-  useEffect(() => {
+  // Réinitialise les brouillons à l'ouverture (ou si une valeur change pendant
+  // que la feuille est ouverte), pendant le rendu plutôt que dans un useEffect.
+  const [prevProps, setPrevProps] = useState({ visible, ageRange, gender, practiceIntent, verifiedOnly });
+  if (
+    visible !== prevProps.visible ||
+    ageRange !== prevProps.ageRange ||
+    gender !== prevProps.gender ||
+    practiceIntent !== prevProps.practiceIntent ||
+    verifiedOnly !== prevProps.verifiedOnly
+  ) {
+    setPrevProps({ visible, ageRange, gender, practiceIntent, verifiedOnly });
     if (visible) {
       setDraftMinAge(ageRange?.min ?? DEFAULT_AGE_RANGE.min);
       setDraftMaxAge(ageRange?.max ?? DEFAULT_AGE_RANGE.max);
@@ -71,7 +81,7 @@ export function MoreFiltersSheet({
       setDraftPracticeIntent(practiceIntent ?? 'any');
       setDraftVerifiedOnly(verifiedOnly);
     }
-  }, [visible, ageRange, gender, practiceIntent, verifiedOnly]);
+  }
 
   const hasAgeChanged = draftMinAge !== MIN_AGE || draftMaxAge !== MAX_AGE;
 

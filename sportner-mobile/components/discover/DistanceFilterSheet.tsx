@@ -1,5 +1,5 @@
 import Slider from '@react-native-community/slider';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 
 import { FilterSheet } from '@/components/discover/FilterSheet';
@@ -33,11 +33,18 @@ export function DistanceFilterSheet({ visible, value, onClose, onApply, onClear 
   const [origin, setOrigin] = useState<DistanceOrigin>('me');
   const [city, setCity] = useState('');
 
-  useEffect(() => {
+  // Réinitialise le brouillon à l'ouverture (ou si la valeur change pendant
+  // que la feuille est ouverte). Fait pendant le rendu plutôt que dans un
+  // useEffect, comme le recommande React, pour éviter un rendu en trop.
+  const [prevVisible, setPrevVisible] = useState(visible);
+  const [prevValue, setPrevValue] = useState(value);
+  if (visible !== prevVisible || value !== prevValue) {
+    setPrevVisible(visible);
+    setPrevValue(value);
     if (visible) {
       setDraftKm(value ?? DEFAULT_KM);
     }
-  }, [visible, value]);
+  }
 
   return (
     <FilterSheet visible={visible} title="Où veux-tu jouer ?" onClose={onClose}>

@@ -1,5 +1,5 @@
 import Slider from '@react-native-community/slider';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
 import { FilterSheet } from '@/components/discover/FilterSheet';
@@ -22,12 +22,18 @@ export function LevelFilterSheet({ visible, value, onClose, onApply, onClear }: 
   const [draftMin, setDraftMin] = useState(value?.min ?? DEFAULT_RANGE.min);
   const [draftMax, setDraftMax] = useState(value?.max ?? DEFAULT_RANGE.max);
 
-  useEffect(() => {
+  // Réinitialise le brouillon à l'ouverture (ou si la valeur change pendant
+  // que la feuille est ouverte), pendant le rendu plutôt que dans un useEffect.
+  const [prevVisible, setPrevVisible] = useState(visible);
+  const [prevValue, setPrevValue] = useState(value);
+  if (visible !== prevVisible || value !== prevValue) {
+    setPrevVisible(visible);
+    setPrevValue(value);
     if (visible) {
       setDraftMin(value?.min ?? DEFAULT_RANGE.min);
       setDraftMax(value?.max ?? DEFAULT_RANGE.max);
     }
-  }, [visible, value]);
+  }
 
   return (
     <FilterSheet visible={visible} title="Ton niveau idéal" onClose={onClose}>

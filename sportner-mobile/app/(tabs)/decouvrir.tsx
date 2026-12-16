@@ -61,12 +61,16 @@ export default function DiscoverScreen() {
 
   const normalizedQuery = searchQuery.trim().toLowerCase();
 
-  const customDate = filters.customDate ? new Date(filters.customDate) : null;
+  // Mémoïsé : un nouvel objet Date à chaque rendu invaliderait les useMemo ci-dessous.
+  const customDate = useMemo(
+    () => (filters.customDate ? new Date(filters.customDate) : null),
+    [filters.customDate],
+  );
 
   const sessionsTimeframe = useMemo(() => {
     if (!filters.timeIntent) return null;
     return whenIntentToSessionTimeframe(filters.timeIntent, customDate);
-  }, [filters.timeIntent, filters.customDate]);
+  }, [filters.timeIntent, customDate]);
 
   /**
    * Filtrage centralisé et cumulatif : toutes les conditions actives (sport,
@@ -97,7 +101,7 @@ export default function DiscoverScreen() {
       }
       return true;
     });
-  }, [filters, normalizedQuery]);
+  }, [filters, normalizedQuery, customDate]);
 
   const filteredSessions = useMemo(() => {
     return DISCOVER_SESSIONS.filter((session) => {
