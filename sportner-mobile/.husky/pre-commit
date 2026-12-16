@@ -1,0 +1,4 @@
+# Lancé par Husky avant chaque commit (depuis la racine du dépôt).
+cd sportner-mobile
+npx lint-staged
+npm run typecheck

@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    name: Typecheck, lint, format et tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: sportner-mobile
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: sportner-mobile/package-lock.json
+
+      - name: Installer les dépendances
+        run: npm ci
+        env:
+          HUSKY: 0
+
+      - name: Vérifier (TypeScript, ESLint, Prettier, Jest)
+        run: npm run check
