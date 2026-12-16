@@ -1,6 +1,7 @@
 import { StatusBar } from 'expo-status-bar';
 import { useMemo, useState } from 'react';
-import { SafeAreaView, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { CoachCard } from '@/components/discover/CoachCard';
 import { EmptyState } from '@/components/discover/EmptyState';
@@ -74,7 +75,8 @@ export default function DiscoverScreen() {
   }, [filters.sport, normalizedQuery]);
 
   return (
-    <SafeAreaView style={styles.container}>
+    // Pas de marge basse : l'écran est au-dessus de la barre d'onglets, qui gère déjà cette zone.
+    <SafeAreaView style={styles.container} edges={['top', 'left', 'right']}>
       <StatusBar style="dark" />
 
       <ScrollView
