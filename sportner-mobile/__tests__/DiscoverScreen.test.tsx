@@ -80,4 +80,66 @@ describe('Écran Découvrir', () => {
     );
     alertSpy.mockRestore();
   });
+
+  it('Sessions : affiche les sessions avec prix, réservation et récurrence', async () => {
+    await render(<DiscoverScreen />);
+    await fireEvent.press(screen.getByText('Sessions'));
+    expect(screen.getByText('Sortie running 5 km')).toBeTruthy();
+    expect(screen.getByText('Gratuit · Lieu libre · Chaque semaine')).toBeTruthy();
+    expect(screen.getByText('Tennis — double mixte')).toBeTruthy();
+  });
+
+  it('Sessions : la fenêtre « Filtres » propose les critères des sessions', async () => {
+    await render(<DiscoverScreen />);
+    await fireEvent.press(screen.getByText('Sessions'));
+    await fireEvent.press(screen.getByText('Filtres'));
+
+    for (const label of [
+      'Gratuit',
+      'Payant',
+      'Budget max',
+      'Loisir',
+      'Régulier',
+      'Compétition',
+      'Places disponibles uniquement',
+      'Terrain déjà réservé',
+      'Sessions récurrentes',
+    ]) {
+      expect(screen.getByText(label)).toBeTruthy();
+    }
+    // Les critères des sportifs n'y figurent pas.
+    expect(screen.queryByText('Femme')).toBeNull();
+    expect(screen.queryByText('Profils vérifiés uniquement')).toBeNull();
+  });
+
+  it('Sessions : « Gratuit » filtre la liste ; chaque onglet a son propre compteur', async () => {
+    await render(<DiscoverScreen />);
+    await fireEvent.press(screen.getByText('Sessions'));
+    await fireEvent.press(screen.getByText('Filtres'));
+    await fireEvent.press(screen.getByText('Gratuit'));
+    await fireEvent.press(screen.getByText('Afficher les résultats'));
+
+    expect(screen.getByText('Filtres (1)')).toBeTruthy();
+    expect(screen.getByText('Sortie running 5 km')).toBeTruthy();
+    expect(screen.getByText('Basket 3x3')).toBeTruthy();
+    expect(screen.queryByText('Tennis — double mixte')).toBeNull();
+
+    // Côté Sportifs, le critère des sessions n'est pas compté ni appliqué.
+    await fireEvent.press(screen.getByText('Sportifs'));
+    expect(screen.getByText('Filtres')).toBeTruthy();
+    expect(screen.getByText('Lucas, 24 ans')).toBeTruthy();
+  });
+
+  it('Sessions : « Terrain déjà réservé » et « Sessions récurrentes » se cumulent', async () => {
+    await render(<DiscoverScreen />);
+    await fireEvent.press(screen.getByText('Sessions'));
+    await fireEvent.press(screen.getByText('Filtres'));
+    await fireEvent(screen.getByLabelText('Terrain déjà réservé'), 'valueChange', true);
+    await fireEvent(screen.getByLabelText('Sessions récurrentes'), 'valueChange', true);
+    await fireEvent.press(screen.getByText('Afficher les résultats'));
+
+    expect(screen.getByText('Filtres (2)')).toBeTruthy();
+    expect(screen.getByText('Boxe — sparring encadré')).toBeTruthy();
+    expect(screen.queryByText('Sortie running 5 km')).toBeNull();
+  });
 });

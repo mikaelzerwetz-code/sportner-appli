@@ -1,5 +1,7 @@
 import type { NearbyPlayer } from '@/types/home';
-import type { Coach, DiscoverSession, DiscoverWhenIntent } from '@/types/discover';
+import { buildDemoSessions } from '@/lib/sessionsMockData';
+import type { Coach, DiscoverWhenIntent } from '@/types/discover';
+import type { Session } from '@/types/session';
 
 /**
  * Catalogue plus large que celui de l'accueil (qui n'en montre qu'une
@@ -99,92 +101,8 @@ export const DISCOVER_PLAYERS: NearbyPlayer[] = [
   },
 ];
 
-export const DISCOVER_SESSIONS: DiscoverSession[] = [
-  {
-    id: 'five-marseille-8e',
-    sport: 'Football',
-    timeframe: 'today',
-    title: 'Five — 2 places restantes',
-    day: 'Aujourd’hui',
-    time: '20:00',
-    place: 'Marseille 8e',
-    distanceKm: 2.4,
-    levelRange: '5–7',
-    participants: '8/10 participants',
-  },
-  {
-    id: 'fitness-cross-training',
-    sport: 'Fitness',
-    timeframe: 'today',
-    title: 'Fitness — Cours collectif',
-    day: 'Aujourd’hui',
-    time: '18:30',
-    place: 'Studio Endorphine',
-    distanceKm: 1.6,
-    levelRange: 'Tous niveaux',
-    participants: '6/12 participants',
-  },
-  {
-    id: 'padel-bocage',
-    sport: 'Padel',
-    timeframe: 'today',
-    title: 'Padel — 1 place restante',
-    day: 'Aujourd’hui',
-    time: '19:00',
-    place: 'Padel Bocage',
-    distanceKm: 1.2,
-    levelRange: '6–8',
-    participants: '3/4 joueurs',
-  },
-  {
-    id: 'running-borely',
-    sport: 'Running',
-    timeframe: 'tomorrow',
-    title: 'Running — sortie 5 km',
-    day: 'Demain',
-    time: '18:30',
-    place: 'Parc Borély',
-    distanceKm: 2.1,
-    levelRange: 'Tous niveaux',
-    participants: '4 participants',
-  },
-  {
-    id: 'tennis-prado',
-    sport: 'Tennis',
-    timeframe: 'tomorrow',
-    title: 'Tennis — double mixte',
-    day: 'Demain',
-    time: '10:00',
-    place: 'Tennis Club Prado',
-    distanceKm: 3.1,
-    levelRange: '6–9',
-    participants: '3/4 joueurs',
-  },
-  {
-    id: 'basket-prado',
-    sport: 'Basketball',
-    timeframe: 'weekend',
-    title: 'Basket 3x3 — 2 places restantes',
-    day: 'Samedi',
-    time: '11:00',
-    place: 'Plages du Prado',
-    distanceKm: 3.8,
-    levelRange: '4–6',
-    participants: '4/6 joueurs',
-  },
-  {
-    id: 'boxe-club',
-    sport: 'Boxe',
-    timeframe: 'weekend',
-    title: 'Boxe — sparring encadré',
-    day: 'Dimanche',
-    time: '17:00',
-    place: 'Boxing Club Marseille',
-    distanceKm: 5.4,
-    levelRange: '3–5',
-    participants: '5/8 participants',
-  },
-];
+/** Sessions de démonstration (dates relatives au jour d'ouverture) : voir lib/sessionsMockData.ts. */
+export const DISCOVER_SESSIONS: Session[] = buildDemoSessions();
 
 export const DISCOVER_COACHES: Coach[] = [
   {

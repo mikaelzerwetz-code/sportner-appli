@@ -7,7 +7,8 @@ import { SessionCard } from '@/components/discover/SessionCard';
 import { MapIcon } from '@/components/icons';
 import { brand } from '@/constants/brand';
 import { ICON_STROKE_WIDTH, iconColor, iconSize } from '@/constants/icons';
-import type { Coach, DiscoverSession, MapCategory } from '@/types/discover';
+import type { Coach, MapCategory } from '@/types/discover';
+import type { Session } from '@/types/session';
 import type { NearbyPlayer } from '@/types/home';
 
 const MAP_CATEGORIES: { key: MapCategory; label: string }[] = [
@@ -19,7 +20,7 @@ const MAP_CATEGORIES: { key: MapCategory; label: string }[] = [
 ];
 
 type MapPreviewProps = {
-  sessions: DiscoverSession[];
+  sessions: Session[];
   players: NearbyPlayer[];
   coaches: Coach[];
 };

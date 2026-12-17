@@ -10,13 +10,15 @@ import {
   type Gender,
   type PracticeIntent,
 } from '@/components/discover/MoreFiltersSheet';
+import { SessionMoreFiltersSheet } from '@/components/discover/SessionMoreFiltersSheet';
 import { ChevronDown, SlidersHorizontal, type LucideIcon } from '@/components/icons';
 import { brand } from '@/constants/brand';
 import { ICON_STROKE_WIDTH, iconColor, iconSize } from '@/constants/icons';
+import { countSessionAdvancedFilters } from '@/lib/discoverFilters';
 import { WHEN_OPTIONS } from '@/lib/discoverMockData';
 import { SPORT_CATEGORIES, SPORTS_CATALOG } from '@/lib/sportsCatalog';
 import { formatShortDayMonth } from '@/lib/timeIntent';
-import type { DiscoverWhenIntent, NumericRange } from '@/types/discover';
+import type { DiscoverWhenIntent, NumericRange, SessionAdvancedFilters } from '@/types/discover';
 
 export type QuickFiltersValue = {
   sport: string | null;
@@ -30,6 +32,16 @@ export type QuickFiltersValue = {
   gender: Gender | null;
   practiceIntent: PracticeIntent | null;
   verifiedOnly: boolean;
+  /** Fenêtre « Filtres » de l'onglet Sessions (indépendante de celle des sportifs). */
+  session: SessionAdvancedFilters;
+};
+
+export const EMPTY_SESSION_FILTERS: SessionAdvancedFilters = {
+  price: null,
+  spotsAvailableOnly: false,
+  practiceIntent: null,
+  courtBookedOnly: false,
+  recurringOnly: false,
 };
 
 export const EMPTY_QUICK_FILTERS: QuickFiltersValue = {
@@ -42,6 +54,7 @@ export const EMPTY_QUICK_FILTERS: QuickFiltersValue = {
   gender: null,
   practiceIntent: null,
   verifiedOnly: false,
+  session: EMPTY_SESSION_FILTERS,
 };
 
 type FilterKey = 'sport' | 'when' | 'distance' | 'level';
@@ -53,8 +66,14 @@ type QuickFiltersProps = {
   value: QuickFiltersValue;
   onChange: (value: QuickFiltersValue) => void;
   availableFilters?: FilterKey[];
-  /** Puce « Filtres » (âge, genre, pratique, vérifiés : propres aux sportifs). */
+  /** Puce « Filtres ». */
   showMoreFilters?: boolean;
+  /**
+   * Contenu de la puce « Filtres » et de son compteur : critères des
+   * sportifs (âge, genre, pratique, vérifiés) ou des sessions (prix,
+   * places, pratique, terrain réservé, récurrence).
+   */
+  moreFiltersFor?: 'players' | 'sessions';
 };
 
 export function QuickFilters({
@@ -62,6 +81,7 @@ export function QuickFilters({
   onChange,
   availableFilters = ALL_FILTERS,
   showMoreFilters = true,
+  moreFiltersFor = 'players',
 }: QuickFiltersProps) {
   const [activeSheet, setActiveSheet] = useState<FilterKey | 'more' | null>(null);
   const [chooseDateVisible, setChooseDateVisible] = useState(false);
@@ -98,10 +118,12 @@ export function QuickFilters({
     : 'Niveau';
 
   const moreFiltersCount =
-    (value.ageRange ? 1 : 0) +
-    (value.gender ? 1 : 0) +
-    (value.practiceIntent ? 1 : 0) +
-    (value.verifiedOnly ? 1 : 0);
+    moreFiltersFor === 'sessions'
+      ? countSessionAdvancedFilters(value.session)
+      : (value.ageRange ? 1 : 0) +
+        (value.gender ? 1 : 0) +
+        (value.practiceIntent ? 1 : 0) +
+        (value.verifiedOnly ? 1 : 0);
   const moreFiltersLabel = moreFiltersCount > 0 ? `Filtres (${moreFiltersCount})` : 'Filtres';
 
   return (
@@ -293,7 +315,7 @@ export function QuickFilters({
       />
 
       <MoreFiltersSheet
-        visible={activeSheet === 'more'}
+        visible={activeSheet === 'more' && moreFiltersFor === 'players'}
         ageRange={value.ageRange}
         gender={value.gender}
         practiceIntent={value.practiceIntent}
@@ -311,6 +333,14 @@ export function QuickFilters({
             verifiedOnly: false,
           })
         }
+      />
+
+      <SessionMoreFiltersSheet
+        visible={activeSheet === 'more' && moreFiltersFor === 'sessions'}
+        value={value.session}
+        onClose={closeSheet}
+        onApply={(session) => onChange({ ...value, session })}
+        onClearAll={() => onChange({ ...value, session: EMPTY_SESSION_FILTERS })}
       />
     </>
   );

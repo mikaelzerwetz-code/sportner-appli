@@ -17,7 +17,7 @@ import { Plus } from '@/components/icons';
 import { brand } from '@/constants/brand';
 import { ICON_STROKE_WIDTH, iconColor, iconSize } from '@/constants/icons';
 import { DISCOVER_PLAYERS, DISCOVER_SESSIONS } from '@/lib/discoverMockData';
-import { filterPlayers, whenIntentToSessionTimeframe } from '@/lib/discoverFilters';
+import { filterPlayers, filterSessions } from '@/lib/discoverFilters';
 import type { DiscoverMode } from '@/types/discover';
 
 export default function DiscoverScreen() {
@@ -33,33 +33,17 @@ export default function DiscoverScreen() {
     [filters.customDate],
   );
 
-  const sessionsTimeframe = useMemo(() => {
-    if (!filters.timeIntent) return null;
-    return whenIntentToSessionTimeframe(filters.timeIntent, customDate);
-  }, [filters.timeIntent, customDate]);
-
   // Filtrage centralisé et cumulatif des sportifs : voir lib/discoverFilters.ts.
   const filteredPlayers = useMemo(
     () => filterPlayers(DISCOVER_PLAYERS, filters, normalizedQuery, customDate),
     [filters, normalizedQuery, customDate],
   );
 
-  const filteredSessions = useMemo(() => {
-    return DISCOVER_SESSIONS.filter((session) => {
-      if (filters.sport && session.sport !== filters.sport) return false;
-      if (filters.distance != null && session.distanceKm > filters.distance) return false;
-      if (sessionsTimeframe && session.timeframe !== sessionsTimeframe) return false;
-      if (
-        normalizedQuery &&
-        !`${session.title} ${session.sport} ${session.place}`
-          .toLowerCase()
-          .includes(normalizedQuery)
-      ) {
-        return false;
-      }
-      return true;
-    });
-  }, [filters, sessionsTimeframe, normalizedQuery]);
+  // Même principe pour les sessions (critères propres aux sportifs ignorés).
+  const filteredSessions = useMemo(
+    () => filterSessions(DISCOVER_SESSIONS, filters, normalizedQuery, customDate),
+    [filters, normalizedQuery, customDate],
+  );
 
   return (
     // Pas de marge basse : l'écran est au-dessus de la barre d'onglets, qui gère déjà cette zone.
@@ -78,7 +62,11 @@ export default function DiscoverScreen() {
         <ModeSwitcher value={mode} onChange={setMode} />
 
         <View style={styles.filtersRow}>
-          <QuickFilters value={filters} onChange={setFilters} />
+          <QuickFilters
+            value={filters}
+            onChange={setFilters}
+            moreFiltersFor={mode === 'sessions' ? 'sessions' : 'players'}
+          />
         </View>
 
         <View style={styles.content}>
@@ -120,7 +108,12 @@ export default function DiscoverScreen() {
                   <SessionCard key={session.id} session={session} />
                 ))
               ) : (
-                <EmptyState message="Aucune session trouvée" hint="Essaie d’élargir tes filtres." />
+                <EmptyState
+                  message="Aucune session trouvée"
+                  hint="Essaie d’élargir tes filtres."
+                  actionLabel="Réinitialiser les filtres"
+                  onAction={() => setFilters(EMPTY_QUICK_FILTERS)}
+                />
               )}
             </>
           ) : null}

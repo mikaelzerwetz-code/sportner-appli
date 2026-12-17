@@ -1,11 +1,6 @@
 import { describe, expect, it } from '@jest/globals';
 import { EMPTY_QUICK_FILTERS, type QuickFiltersValue } from '@/components/discover/QuickFilters';
-import {
-  filterCoaches,
-  filterPlayers,
-  matchesWhenIntent,
-  whenIntentToSessionTimeframe,
-} from '@/lib/discoverFilters';
+import { filterCoaches, filterPlayers, matchesWhenIntent } from '@/lib/discoverFilters';
 import { DISCOVER_COACHES, DISCOVER_PLAYERS } from '@/lib/discoverMockData';
 import type { NearbyPlayer } from '@/types/home';
 
@@ -128,14 +123,6 @@ describe('filterPlayers', () => {
 describe('matchesWhenIntent', () => {
   it('« custom » sans date ne filtre pas', () => {
     expect(matchesWhenIntent('Disponible vendredi soir', 'custom', null, NOW)).toBe(true);
-  });
-});
-
-describe('whenIntentToSessionTimeframe', () => {
-  it('fait correspondre les intentions aux créneaux de sessions', () => {
-    expect(whenIntentToSessionTimeframe('today', null, NOW)).toBe('today');
-    expect(whenIntentToSessionTimeframe('tomorrow', null, NOW)).toBe('tomorrow');
-    expect(whenIntentToSessionTimeframe('custom', new Date(2026, 5, 16), NOW)).toBe('tomorrow');
   });
 });
 

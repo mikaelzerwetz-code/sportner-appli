@@ -1,26 +1,55 @@
 import { Alert, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
 import { brand } from '@/constants/brand';
-import type { DiscoverSession } from '@/types/discover';
+import { SIMULATED_USER_POSITION } from '@/lib/location';
+import {
+  formatBookingLabel,
+  formatDistanceKm,
+  formatPrice,
+  formatRecurrence,
+  formatSessionDay,
+  formatSessionLevel,
+  formatSessionTime,
+  formatSpotsLeft,
+  participantCount,
+  sessionDistanceKm,
+} from '@/lib/sessions';
+import type { Session } from '@/types/session';
 
 type SessionCardProps = {
-  session: DiscoverSession;
+  session: Session;
 };
 
-function formatDistance(distanceKm: number) {
-  return distanceKm.toString().replace('.', ',');
-}
-
+/**
+ * Carte de session (onglet Sessions de Découvrir et aperçu de la Carte).
+ * Les textes sont calculés à partir du modèle Session ; la refonte
+ * graphique viendra à l'étape suivante.
+ */
 export function SessionCard({ session }: SessionCardProps) {
+  const distanceKm = sessionDistanceKm(session, SIMULATED_USER_POSITION);
+  const whereParts = [
+    formatSessionDay(session),
+    formatSessionTime(session),
+    session.venue.name,
+    distanceKm != null ? `${formatDistanceKm(distanceKm)} km` : null,
+  ];
+  const levelLabel =
+    session.level === 'all' ? 'Tous niveaux' : `Niveau ${formatSessionLevel(session.level)}`;
+  const priceParts = [
+    formatPrice(session.pricePerPlayer.amountCents),
+    formatBookingLabel(session),
+    formatRecurrence(session),
+  ];
+
   return (
     <View style={styles.card}>
       <Text style={styles.title}>{session.title}</Text>
-      <Text style={styles.time}>
-        {session.day} · {session.time} · {session.place} · {formatDistance(session.distanceKm)} km
-      </Text>
+      <Text style={styles.time}>{whereParts.filter(Boolean).join(' · ')}</Text>
       <Text style={styles.level}>
-        Niveau {session.levelRange} · {session.participants}
+        {levelLabel} · {participantCount(session)}/{session.capacity} participants ·{' '}
+        {formatSpotsLeft(session)}
       </Text>
+      <Text style={styles.level}>{priceParts.filter(Boolean).join(' · ')}</Text>
 
       <TouchableOpacity
         style={styles.button}

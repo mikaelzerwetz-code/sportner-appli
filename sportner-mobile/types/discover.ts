@@ -1,26 +1,7 @@
-import type { SessionTimeframe } from '@/types/home';
+import type { PracticeIntent } from '@/components/discover/MoreFiltersSheet';
 
 /** Onglets de Découvrir. Carte et Coachs ont désormais leur propre onglet de navigation. */
 export type DiscoverMode = 'players' | 'sessions';
-
-/**
- * Séparé de `NearbySession` (types/home.ts) : Découvrir a besoin d'un champ
- * `sport` explicite pour filtrer fiablement (le titre seul, ex. "Five", ne
- * suffit pas à retrouver "Football"). Ne touche pas au type utilisé par
- * l'accueil.
- */
-export type DiscoverSession = {
-  id: string;
-  sport: string;
-  timeframe: SessionTimeframe;
-  title: string;
-  day: string;
-  time: string;
-  place: string;
-  distanceKm: number;
-  levelRange: string;
-  participants: string;
-};
 
 export type Coach = {
   id: string;
@@ -46,4 +27,17 @@ export type DiscoverWhenIntent = 'today' | 'tomorrow' | 'custom';
 export type NumericRange = {
   min: number;
   max: number;
+};
+
+/** Filtre prix des sessions : gratuites, payantes ou budget maximum par joueur. */
+export type SessionPriceFilter =
+  { kind: 'free' } | { kind: 'paid' } | { kind: 'max'; maxCents: number };
+
+/** Contenu de la fenêtre « Filtres » de l'onglet Sessions. */
+export type SessionAdvancedFilters = {
+  price: SessionPriceFilter | null;
+  spotsAvailableOnly: boolean;
+  practiceIntent: PracticeIntent | null;
+  courtBookedOnly: boolean;
+  recurringOnly: boolean;
 };
