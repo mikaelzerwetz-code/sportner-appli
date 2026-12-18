@@ -46,8 +46,9 @@ Le hook pre-commit (Husky) et la CI GitHub lancent les mêmes vérifications.
 
 ## Lancer l'app (Windows, Expo Go)
 
-- Dans OneDrive, le dossier du projet doit être en « Toujours conserver sur cet appareil » : sinon Metro
-  échoue (EINVAL readlink) sur les fichiers en ligne uniquement de `node_modules`.
+- Le projet doit être **hors OneDrive** (copie de travail : `C:\Dev\sportner-appli`) : même en « Toujours
+  conserver sur cet appareil », Metro échoue (EINVAL readlink) sur les fichiers synchronisés par OneDrive.
+  Le lanceur refuse de démarrer depuis OneDrive.
 - Double-clic sur `Lancer Sportner.bat` (racine du dépôt) : il installe les dépendances seulement si
   `package-lock.json` a changé (`npm ci`), puis lance `npx expo start --tunnel ngrok` (installe
   `@expo/ngrok` en global au premier lancement). Le tunnel évite les blocages réseau (Wi-Fi, pare-feu) : le

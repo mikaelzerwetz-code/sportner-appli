@@ -10,15 +10,19 @@ rem  - Laisser la fenetre ouverte tant qu'on teste sur l'iPhone.
 rem ============================================================
 title Sportner - serveur Expo
 cd /d "%~dp0sportner-mobile"
-if errorlevel 1 goto :no_folder
+if errorlevel 1 goto :onedrive
+echo.
+echo Ce dossier est dans OneDrive : Expo ne peut pas y fonctionner, erreur EINVAL.
+echo Utilise la copie du projet dans C:\Dev\sportner-appli
+echo et lance le fichier Lancer Sportner qui s'y trouve.
+echo.
+pause
+exit /b 1
+
+:no_folder
 
 echo %CD% | find /i "OneDrive" >nul
-if not errorlevel 1 (
-  echo.
-  echo Projet dans OneDrive : si Expo affiche une erreur EINVAL, fais un clic droit
-  echo sur le dossier sportner-appli, puis Toujours conserver sur cet appareil.
-  echo.
-)
+if not errorlevel 1 goto :onedrive
 
 set "STAMP=node_modules\.sportner-lock"
 set "NEED_INSTALL=0"
@@ -50,6 +54,15 @@ echo.
 call npx expo start --tunnel ngrok
 pause
 exit /b 0
+
+:onedrive
+echo.
+echo Ce dossier est dans OneDrive : Expo ne peut pas y fonctionner, erreur EINVAL.
+echo Utilise la copie du projet dans C:\Dev\sportner-appli
+echo et lance le fichier Lancer Sportner qui s'y trouve.
+echo.
+pause
+exit /b 1
 
 :no_folder
 echo Dossier sportner-mobile introuvable a cote de ce fichier.
