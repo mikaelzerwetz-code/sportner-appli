@@ -46,7 +46,8 @@ Le hook pre-commit (Husky) et la CI GitHub lancent les mêmes vérifications.
 
 ## Lancer l'app (Windows, Expo Go)
 
-- Le projet doit être hors OneDrive (ex. `C:\Dev\sportner-appli`) : OneDrive casse la lecture de `node_modules` par Metro.
+- Dans OneDrive, le dossier du projet doit être en « Toujours conserver sur cet appareil » : sinon Metro
+  échoue (EINVAL readlink) sur les fichiers en ligne uniquement de `node_modules`.
 - Double-clic sur `Lancer Sportner.bat` (racine du dépôt) : il installe les dépendances seulement si
   `package-lock.json` a changé (`npm ci`), puis lance `npx expo start`.
 - Garder le fichier en ASCII et en fins de ligne CRLF (voir `.gitattributes`).

@@ -13,8 +13,8 @@ if errorlevel 1 goto :no_folder
 echo %CD% | find /i "OneDrive" >nul
 if not errorlevel 1 (
   echo.
-  echo ATTENTION : ce projet est dans OneDrive, Expo risque de planter.
-  echo Utilise plutot la copie C:\Dev\sportner-appli.
+  echo Projet dans OneDrive : si Expo affiche une erreur EINVAL, fais un clic droit
+  echo sur le dossier sportner-appli, puis Toujours conserver sur cet appareil.
   echo.
 )
 
