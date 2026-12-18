@@ -5,20 +5,24 @@ import type { Session } from '@/types/session';
 /**
  * Photo par défaut de chaque discipline (dossier assets/sports/).
  *
- * Les fichiers ne sont pas encore fournis : les lignes restent en
- * commentaire, car un `require` vers un fichier absent empêche Expo de
- * démarrer. Pour activer une photo : déposer le fichier dans
- * assets/sports/, puis décommenter la ligne correspondante.
+ * Photos originales Sportner, en JPEG 1400 x 693 px (bas légèrement recadré
+ * pour garder les visages dans le bandeau des cartes). Affichées en
+ * resizeMode="cover" : jamais déformées.
+ *
+ * Boxe n'a pas encore de photo : sa ligne reste en commentaire (un `require`
+ * vers un fichier absent empêche Expo de démarrer) et la carte affiche le
+ * visuel de secours noir et vert. Pour l'activer : déposer boxing.jpg dans
+ * assets/sports/, puis décommenter la ligne.
  *
  * Clé = nom du sport tel qu'il apparaît dans les sessions.
  */
 export const SPORT_PHOTOS: Partial<Record<string, ImageSourcePropType>> = {
-  // Padel: require('@/assets/sports/padel.jpg'),
-  // Football: require('@/assets/sports/football.jpg'),
-  // Tennis: require('@/assets/sports/tennis.jpg'),
-  // Running: require('@/assets/sports/running.jpg'),
-  // Basketball: require('@/assets/sports/basketball.jpg'),
-  // Fitness: require('@/assets/sports/fitness.jpg'),
+  Padel: require('@/assets/sports/padel.jpg'),
+  Football: require('@/assets/sports/football.jpg'),
+  Tennis: require('@/assets/sports/tennis.jpg'),
+  Running: require('@/assets/sports/running.jpg'),
+  Basketball: require('@/assets/sports/basketball.jpg'),
+  Fitness: require('@/assets/sports/fitness.jpg'),
   // Boxe: require('@/assets/sports/boxing.jpg'),
 };
 

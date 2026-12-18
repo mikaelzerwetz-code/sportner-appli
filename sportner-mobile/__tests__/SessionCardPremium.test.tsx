@@ -8,7 +8,7 @@ import { PriceTag } from '@/components/sessions/PriceTag';
 import { SessionCardPremium } from '@/components/sessions/SessionCardPremium';
 import { getSessionBookingInfo } from '@/lib/sessions';
 import { buildDemoSessions } from '@/lib/sessionsMockData';
-import { getSessionPhoto } from '@/lib/sportPhotos';
+import { getSessionPhoto, SPORT_PHOTOS } from '@/lib/sportPhotos';
 import type { Session } from '@/types/session';
 
 const NOW = new Date(2026, 5, 15, 12, 0, 0); // lundi
@@ -77,7 +77,18 @@ describe('SessionCardPremium', () => {
     expect(screen.getByText('Tous niveaux')).toBeTruthy();
   });
 
-  it('sans photo : visuel de secours', async () => {
+  it('avec la photo du sport : pas de visuel de secours', async () => {
+    await renderCard(byId('padel-bocage'));
+    expect(screen.queryByTestId('session-cover-fallback')).toBeNull();
+    // La photo remplit le bandeau (sans largeur/hauteur explicites, une image
+    // locale garderait sa taille d'origine en pixels).
+    expect(screen.getByTestId('session-cover-photo')).toHaveStyle({
+      width: '100%',
+      height: '100%',
+    });
+  });
+
+  it('sans photo (Boxe) : visuel de secours', async () => {
     await renderCard(byId('boxe-club'));
     expect(screen.getByTestId('session-cover-fallback')).toBeTruthy();
     expect(screen.getByText('Toutes les 2 semaines')).toBeTruthy();
@@ -154,5 +165,14 @@ describe('Statut de réservation et photos', () => {
     expect(getSessionPhoto({ ...withVenue, coverPhoto: { source: sessionPhoto } }, sports)).toBe(
       sessionPhoto,
     );
+  });
+
+  it('six disciplines ont leur photo, la Boxe garde le visuel de secours', () => {
+    for (const sport of ['Padel', 'Football', 'Tennis', 'Running', 'Basketball', 'Fitness']) {
+      expect(SPORT_PHOTOS[sport]).toBeDefined();
+    }
+    expect(SPORT_PHOTOS.Boxe).toBeUndefined();
+    expect(getSessionPhoto(byId('boxe-club'))).toBeNull();
+    expect(getSessionPhoto(byId('tennis-prado'))).toBe(SPORT_PHOTOS.Tennis);
   });
 });

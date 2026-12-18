@@ -27,7 +27,12 @@ export function SessionCover({ session, height = 120, children }: SessionCoverPr
     <View style={[styles.cover, { height }]}>
       {photo ? (
         <>
-          <Image source={photo} style={StyleSheet.absoluteFill} resizeMode="cover" />
+          <Image
+            source={photo}
+            style={styles.photo}
+            resizeMode="cover"
+            testID="session-cover-photo"
+          />
           <LinearGradient
             colors={['rgba(0,0,0,0.25)', 'transparent', 'rgba(0,0,0,0.3)']}
             style={StyleSheet.absoluteFill}
@@ -64,6 +69,15 @@ const styles = StyleSheet.create({
     width: '100%',
     backgroundColor: brand.black,
     overflow: 'hidden',
+  },
+  // Largeur et hauteur explicites : sans elles, une image locale (require)
+  // garde sa taille d'origine en pixels au lieu de remplir le bandeau.
+  photo: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    width: '100%',
+    height: '100%',
   },
   glow: {
     position: 'absolute',
