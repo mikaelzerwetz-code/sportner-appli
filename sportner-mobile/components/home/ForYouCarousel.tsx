@@ -20,9 +20,9 @@ type ForYouCarouselProps = {
 
 /** Mock V1 à 3 profils fixes : mapping direct id -> photo, pas besoin d'un système plus complexe. */
 const PLAYER_PHOTOS: Record<string, ImageSourcePropType> = {
-  lucas: require('@/assets/images/lucas.png'),
-  sarah: require('@/assets/images/sarah.png'),
-  tom: require('@/assets/images/tom.png'),
+  lucas: require('@/assets/images/lucas.jpg'),
+  sarah: require('@/assets/images/sarah.jpg'),
+  tom: require('@/assets/images/tom.jpg'),
 };
 
 function formatDistance(distanceKm: number) {

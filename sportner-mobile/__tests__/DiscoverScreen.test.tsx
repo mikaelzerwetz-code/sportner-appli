@@ -69,11 +69,13 @@ describe('Écran Découvrir', () => {
     }
   });
 
-  it('Sessions : « Créer une session » reste accessible', async () => {
+  it('Sessions : en-tête compact et bouton « Créer »', async () => {
     const alertSpy = jest.spyOn(Alert, 'alert').mockImplementation(() => {});
     await render(<DiscoverScreen />);
     await fireEvent.press(screen.getByText('Sessions'));
-    await fireEvent.press(screen.getByText('Créer une session'));
+    expect(screen.getByText('Sessions près de toi')).toBeTruthy();
+    expect(screen.getByText('Trouve ta prochaine session.')).toBeTruthy();
+    await fireEvent.press(screen.getByText('Créer'));
     expect(alertSpy).toHaveBeenCalledWith(
       'Bientôt disponible',
       '"Créer une session" arrive prochainement dans Sportner.',
@@ -85,7 +87,9 @@ describe('Écran Découvrir', () => {
     await render(<DiscoverScreen />);
     await fireEvent.press(screen.getByText('Sessions'));
     expect(screen.getByText('Sortie running 5 km')).toBeTruthy();
-    expect(screen.getByText('Gratuit · Lieu libre · Chaque semaine')).toBeTruthy();
+    expect(screen.getByText('Chaque semaine')).toBeTruthy();
+    expect(screen.getAllByText('Lieu libre')).toHaveLength(2);
+    expect(screen.getByText('Liste d’attente')).toBeTruthy();
     expect(screen.getByText('Tennis — double mixte')).toBeTruthy();
   });
 
@@ -94,8 +98,9 @@ describe('Écran Découvrir', () => {
     await fireEvent.press(screen.getByText('Sessions'));
     await fireEvent.press(screen.getByText('Filtres'));
 
+    // « Gratuit » apparaît aussi sur les deux cartes de sessions gratuites.
+    expect(screen.getAllByText('Gratuit')).toHaveLength(3);
     for (const label of [
-      'Gratuit',
       'Payant',
       'Budget max',
       'Loisir',
@@ -112,17 +117,17 @@ describe('Écran Découvrir', () => {
     expect(screen.queryByText('Profils vérifiés uniquement')).toBeNull();
   });
 
-  it('Sessions : « Gratuit » filtre la liste ; chaque onglet a son propre compteur', async () => {
+  it('Sessions : « Payant » filtre la liste ; chaque onglet a son propre compteur', async () => {
     await render(<DiscoverScreen />);
     await fireEvent.press(screen.getByText('Sessions'));
     await fireEvent.press(screen.getByText('Filtres'));
-    await fireEvent.press(screen.getByText('Gratuit'));
+    await fireEvent.press(screen.getByText('Payant'));
     await fireEvent.press(screen.getByText('Afficher les résultats'));
 
     expect(screen.getByText('Filtres (1)')).toBeTruthy();
-    expect(screen.getByText('Sortie running 5 km')).toBeTruthy();
-    expect(screen.getByText('Basket 3x3')).toBeTruthy();
-    expect(screen.queryByText('Tennis — double mixte')).toBeNull();
+    expect(screen.getByText('Tennis — double mixte')).toBeTruthy();
+    expect(screen.queryByText('Sortie running 5 km')).toBeNull();
+    expect(screen.queryByText('Basket 3x3')).toBeNull();
 
     // Côté Sportifs, le critère des sessions n'est pas compté ni appliqué.
     await fireEvent.press(screen.getByText('Sportifs'));

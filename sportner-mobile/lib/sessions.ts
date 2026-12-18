@@ -76,10 +76,7 @@ export function formatSessionDay(session: Session, now: Date = new Date()): stri
 
 /** « 20:00 » (heure locale). */
 export function formatSessionTime(session: Session): string {
-  const start = new Date(session.startsAt);
-  const hours = String(start.getHours()).padStart(2, '0');
-  const minutes = String(start.getMinutes()).padStart(2, '0');
-  return `${hours}:${minutes}`;
+  return formatClock(new Date(session.startsAt));
 }
 
 /** « 5–7 » ou « Tous niveaux ». */
@@ -126,4 +123,65 @@ export function formatRecurrence(session: Session): string | null {
 
 export function formatDistanceKm(distanceKm: number): string {
   return (Math.round(distanceKm * 10) / 10).toString().replace('.', ',');
+}
+
+/** Une seule place restante. */
+export function isLastSpot(session: Session): boolean {
+  return spotsLeft(session) === 1;
+}
+
+/** Date de fin calculée à partir du début et de la durée. */
+export function sessionEndsAt(session: Session): Date {
+  return new Date(new Date(session.startsAt).getTime() + session.durationMinutes * 60 * 1000);
+}
+
+function formatClock(date: Date): string {
+  return `${String(date.getHours()).padStart(2, '0')}:${String(date.getMinutes()).padStart(2, '0')}`;
+}
+
+/** « 20:00 – 21:00 ». */
+export function formatSessionTimeRange(session: Session): string {
+  return `${formatSessionTime(session)} – ${formatClock(sessionEndsAt(session))}`;
+}
+
+/** « 2 places restantes », « 1 place restante », « Complet ». */
+export function formatSpotsLeftLong(session: Session): string {
+  const left = spotsLeft(session);
+  if (left === 0) return 'Complet';
+  return left === 1 ? '1 place restante' : `${left} places restantes`;
+}
+
+/**
+ * État du terrain tel qu'affiché sur la carte (libellé court ; le nom du
+ * terrain et du fournisseur sont pour la future fiche détaillée) :
+ * - `booked` : réservé par l'organisateur, ou confirmé par le fournisseur ;
+ * - `free_venue` : lieu en accès libre, rien à réserver ;
+ * - `unconfirmed` : réservation fournisseur non faite, en attente ou
+ *   annulée. Jamais présenté comme réservé ni comme disponible.
+ */
+export type SessionBookingState = 'booked' | 'free_venue' | 'unconfirmed';
+
+export function getSessionBookingInfo(session: Session): {
+  state: SessionBookingState;
+  label: string;
+} {
+  const { booking } = session;
+  switch (booking.mode) {
+    case 'free_venue':
+      return { state: 'free_venue', label: 'Lieu libre' };
+    case 'already_booked':
+      return { state: 'booked', label: 'Terrain réservé' };
+    case 'provider': {
+      if (booking.status === 'confirmed') {
+        return { state: 'booked', label: 'Terrain réservé' };
+      }
+      if (booking.status === 'pending') {
+        return { state: 'unconfirmed', label: 'Réservation en attente' };
+      }
+      if (booking.status === 'cancelled') {
+        return { state: 'unconfirmed', label: 'Réservation annulée' };
+      }
+      return { state: 'unconfirmed', label: 'Terrain non réservé' };
+    }
+  }
 }

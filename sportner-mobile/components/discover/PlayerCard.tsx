@@ -19,8 +19,8 @@ type PlayerCardProps = {
 
 /** Photos réelles déjà disponibles pour Lucas et Sarah ; les autres profils gardent un placeholder initiale. */
 const PLAYER_PHOTOS: Record<string, ImageSourcePropType> = {
-  lucas: require('@/assets/images/lucas.png'),
-  sarah: require('@/assets/images/sarah.png'),
+  lucas: require('@/assets/images/lucas.jpg'),
+  sarah: require('@/assets/images/sarah.jpg'),
 };
 
 function formatDistance(distanceKm: number) {

@@ -26,7 +26,7 @@ function getGreeting() {
   return hour < 18 ? 'Bonjour' : 'Bonsoir';
 }
 
-// hero-home.png : 1672x941px, affichée UNE SEULE FOIS en resizeMode="cover"
+// hero-home.jpg : 1672x941px, affichée UNE SEULE FOIS en resizeMode="cover"
 // sur toute la Hero (une légère coupe des côtés est préférable à plusieurs
 // zones/images). Le header et le texte sont posés directement sur la photo.
 const HEADER_TOP_SPACING = 10;

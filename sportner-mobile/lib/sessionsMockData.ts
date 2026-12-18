@@ -18,9 +18,9 @@ import type { Session, SessionMember } from '@/types/session';
  */
 
 const MEMBERS = {
-  lucas: { id: 'lucas', firstName: 'Lucas', avatar: require('@/assets/images/lucas.png') },
-  sarah: { id: 'sarah', firstName: 'Sarah', avatar: require('@/assets/images/sarah.png') },
-  tom: { id: 'tom', firstName: 'Tom', avatar: require('@/assets/images/tom.png') },
+  lucas: { id: 'lucas', firstName: 'Lucas', avatar: require('@/assets/images/lucas.jpg') },
+  sarah: { id: 'sarah', firstName: 'Sarah', avatar: require('@/assets/images/sarah.jpg') },
+  tom: { id: 'tom', firstName: 'Tom', avatar: require('@/assets/images/tom.jpg') },
   mehdi: { id: 'mehdi', firstName: 'Mehdi' },
   clara: { id: 'clara', firstName: 'Clara' },
   yanis: { id: 'yanis', firstName: 'Yanis' },

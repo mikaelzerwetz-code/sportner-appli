@@ -12,8 +12,8 @@ import {
   type QuickFiltersValue,
 } from '@/components/discover/QuickFilters';
 import { SearchBar } from '@/components/discover/SearchBar';
-import { SessionCard } from '@/components/discover/SessionCard';
 import { Plus } from '@/components/icons';
+import { SessionCardPremium } from '@/components/sessions/SessionCardPremium';
 import { brand } from '@/constants/brand';
 import { ICON_STROKE_WIDTH, iconColor, iconSize } from '@/constants/icons';
 import { DISCOVER_PLAYERS, DISCOVER_SESSIONS } from '@/lib/discoverMockData';
@@ -85,27 +85,35 @@ export default function DiscoverScreen() {
 
           {mode === 'sessions' ? (
             <>
-              <TouchableOpacity
-                style={styles.createSessionButton}
-                activeOpacity={0.85}
-                onPress={() =>
-                  Alert.alert(
-                    'Bientôt disponible',
-                    '"Créer une session" arrive prochainement dans Sportner.',
-                  )
-                }
-              >
-                <Plus
-                  size={iconSize.sm}
-                  strokeWidth={ICON_STROKE_WIDTH}
-                  color={iconColor.onAccent}
-                />
-                <Text style={styles.createSessionText}>Créer une session</Text>
-              </TouchableOpacity>
+              <View style={styles.sessionsHeader}>
+                <View style={styles.sessionsHeaderText}>
+                  <Text style={styles.sessionsTitle}>Sessions près de toi</Text>
+                  <Text style={styles.sessionsSubtitle}>Trouve ta prochaine session.</Text>
+                </View>
+                <TouchableOpacity
+                  style={styles.createButton}
+                  activeOpacity={0.85}
+                  accessibilityRole="button"
+                  accessibilityLabel="Créer une session"
+                  onPress={() =>
+                    Alert.alert(
+                      'Bientôt disponible',
+                      '"Créer une session" arrive prochainement dans Sportner.',
+                    )
+                  }
+                >
+                  <Plus
+                    size={iconSize.sm}
+                    strokeWidth={ICON_STROKE_WIDTH}
+                    color={iconColor.onAccent}
+                  />
+                  <Text style={styles.createButtonText}>Créer</Text>
+                </TouchableOpacity>
+              </View>
 
               {filteredSessions.length > 0 ? (
                 filteredSessions.map((session) => (
-                  <SessionCard key={session.id} session={session} />
+                  <SessionCardPremium key={session.id} session={session} />
                 ))
               ) : (
                 <EmptyState
@@ -149,18 +157,38 @@ const styles = StyleSheet.create({
     gap: 14,
     marginTop: 18,
   },
-  createSessionButton: {
+  sessionsHeader: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'center',
-    gap: 8,
-    backgroundColor: brand.accent,
-    borderRadius: 16,
-    paddingVertical: 13,
+    justifyContent: 'space-between',
+    gap: 12,
   },
-  createSessionText: {
+  sessionsHeaderText: {
+    flex: 1,
+  },
+  sessionsTitle: {
+    color: brand.text,
+    fontSize: 19,
+    fontWeight: '900',
+  },
+  sessionsSubtitle: {
+    color: brand.textMuted,
+    fontSize: 13,
+    fontWeight: '600',
+    marginTop: 2,
+  },
+  createButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    backgroundColor: brand.accent,
+    borderRadius: 999,
+    paddingHorizontal: 14,
+    paddingVertical: 9,
+  },
+  createButtonText: {
     color: brand.black,
-    fontSize: 14,
+    fontSize: 13.5,
     fontWeight: '800',
   },
 });

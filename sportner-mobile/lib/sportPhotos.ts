@@ -1,0 +1,37 @@
+import type { ImageSourcePropType } from 'react-native';
+
+import type { Session } from '@/types/session';
+
+/**
+ * Photo par défaut de chaque discipline (dossier assets/sports/).
+ *
+ * Les fichiers ne sont pas encore fournis : les lignes restent en
+ * commentaire, car un `require` vers un fichier absent empêche Expo de
+ * démarrer. Pour activer une photo : déposer le fichier dans
+ * assets/sports/, puis décommenter la ligne correspondante.
+ *
+ * Clé = nom du sport tel qu'il apparaît dans les sessions.
+ */
+export const SPORT_PHOTOS: Partial<Record<string, ImageSourcePropType>> = {
+  // Padel: require('@/assets/sports/padel.jpg'),
+  // Football: require('@/assets/sports/football.jpg'),
+  // Tennis: require('@/assets/sports/tennis.jpg'),
+  // Running: require('@/assets/sports/running.jpg'),
+  // Basketball: require('@/assets/sports/basketball.jpg'),
+  // Fitness: require('@/assets/sports/fitness.jpg'),
+  // Boxe: require('@/assets/sports/boxing.jpg'),
+};
+
+/**
+ * Photo à afficher pour une session, par ordre de priorité : photo propre
+ * à la session, photo du lieu, photo par défaut du sport. `null` si aucune :
+ * la carte affiche alors un visuel de secours (icône du sport).
+ */
+export function getSessionPhoto(
+  session: Session,
+  sportPhotos: Partial<Record<string, ImageSourcePropType>> = SPORT_PHOTOS,
+): ImageSourcePropType | null {
+  return (
+    session.coverPhoto?.source ?? session.venue.photo?.source ?? sportPhotos[session.sport] ?? null
+  );
+}

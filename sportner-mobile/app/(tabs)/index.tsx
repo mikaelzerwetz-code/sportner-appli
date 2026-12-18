@@ -18,7 +18,7 @@ export default function HomeScreen() {
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
       >
-        <HeroCard user={CURRENT_USER} imageSource={require('@/assets/images/hero-home.png')} />
+        <HeroCard user={CURRENT_USER} imageSource={require('@/assets/images/hero-home.jpg')} />
 
         <View style={styles.content}>
           <QuickActionCards />
