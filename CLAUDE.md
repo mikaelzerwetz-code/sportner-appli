@@ -49,5 +49,7 @@ Le hook pre-commit (Husky) et la CI GitHub lancent les mêmes vérifications.
 - Dans OneDrive, le dossier du projet doit être en « Toujours conserver sur cet appareil » : sinon Metro
   échoue (EINVAL readlink) sur les fichiers en ligne uniquement de `node_modules`.
 - Double-clic sur `Lancer Sportner.bat` (racine du dépôt) : il installe les dépendances seulement si
-  `package-lock.json` a changé (`npm ci`), puis lance `npx expo start`.
+  `package-lock.json` a changé (`npm ci`), puis lance `npx expo start --tunnel ngrok` (installe
+  `@expo/ngrok` en global au premier lancement). Le tunnel évite les blocages réseau (Wi-Fi, pare-feu) : le
+  tunnel par défaut d'Expo exigerait un compte Expo connecté.
 - Garder le fichier en ASCII et en fins de ligne CRLF (voir `.gitattributes`).

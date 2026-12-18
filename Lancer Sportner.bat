@@ -4,6 +4,8 @@ rem  Sportner - lance le serveur Expo (double-clic).
 rem  - Se place dans sportner-mobile, a cote de ce fichier.
 rem  - Installe les dependances seulement si elles ont change
 rem    depuis le dernier lancement (package-lock.json different).
+rem  - Mode tunnel : l'iPhone se connecte via Internet, quel que soit
+rem    le Wi-Fi ou le pare-feu Windows.
 rem  - Laisser la fenetre ouverte tant qu'on teste sur l'iPhone.
 rem ============================================================
 title Sportner - serveur Expo
@@ -34,12 +36,18 @@ if "%NEED_INSTALL%"=="1" (
   copy /y package-lock.json "%STAMP%" >nul
 )
 
+call npm ls -g @expo/ngrok >nul 2>&1
+if errorlevel 1 (
+  echo Installation du tunnel Expo, une seule fois...
+  call npm install -g @expo/ngrok@4
+)
+
 echo.
-echo Lancement d'Expo. Scanne le QR code avec l'iPhone.
+echo Lancement d'Expo en mode tunnel. Scanne le QR code avec l'iPhone.
 echo Laisse cette fenetre ouverte : apres un Pull dans GitHub Desktop,
 echo rouvre simplement l'app sur l'iPhone.
 echo.
-call npx expo start
+call npx expo start --tunnel ngrok
 pause
 exit /b 0
 
