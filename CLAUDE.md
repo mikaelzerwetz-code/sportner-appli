@@ -51,6 +51,7 @@ Le hook pre-commit (Husky) et la CI GitHub lancent les mêmes vérifications.
   Metro plantait en `EINVAL: readlink` ; le correctif revérifie leur type avec `lstat`. Ne pas le retirer.
 - Double-clic sur `Lancer Sportner.bat` (racine du dépôt) : il installe les dépendances seulement si
   `package-lock.json` a changé (`npm ci`), puis lance `npx expo start --tunnel ngrok` (installe
-  `@expo/ngrok` en global au premier lancement). Le tunnel évite les blocages réseau (Wi-Fi, pare-feu) : le
+  `@expo/ngrok` en global au premier lancement, et définit `NODE_PATH` = `npm root -g` car Expo ne retrouve pas
+  les modules globaux sous Windows). Le tunnel évite les blocages réseau (Wi-Fi, pare-feu) : le
   tunnel par défaut d'Expo exigerait un compte Expo connecté.
 - Garder le fichier en ASCII et en fins de ligne CRLF (voir `.gitattributes`).

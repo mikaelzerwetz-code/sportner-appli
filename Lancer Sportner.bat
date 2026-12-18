@@ -34,6 +34,10 @@ if errorlevel 1 (
   call npm install -g @expo/ngrok@4
 )
 
+rem Expo ne retrouve pas seul les modules globaux sous Windows (tunnel) :
+rem on lui indique leur dossier.
+for /f "delims=" %%p in ('npm root -g') do set "NODE_PATH=%%p"
+
 echo.
 echo Lancement d'Expo en mode tunnel. Scanne le QR code avec l'iPhone.
 echo Laisse cette fenetre ouverte : apres un Pull dans GitHub Desktop,
