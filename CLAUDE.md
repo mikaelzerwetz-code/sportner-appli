@@ -42,7 +42,8 @@ L'application mobile est dans `sportner-mobile/` (Expo SDK 58, Expo Router, Type
 ## Avant de pousser
 
 Depuis `sportner-mobile/` : `npm run check` (TypeScript, ESLint, Prettier, Jest).
-Le hook pre-commit (Husky) et la CI GitHub lancent les mêmes vérifications.
+Le hook pre-commit (Husky) et la CI GitHub lancent les mêmes vérifications. Le hook se désactive de
+lui-même sans bash (GitHub Desktop sous Windows) : ne pas le rendre bloquant, la CI fait foi.
 
 ## Lancer l'app (Windows, Expo Go)
 

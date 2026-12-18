@@ -1,4 +1,11 @@
 # Lancé par Husky avant chaque commit (depuis la racine du dépôt).
+# GitHub Desktop sous Windows n'embarque pas bash : npx ne peut pas s'y
+# lancer et bloquait tout commit. Dans ce cas, le commit passe sans les
+# vérifications locales ; la CI GitHub les refait de toute façon.
+if ! command -v bash >/dev/null 2>&1; then
+  echo "Vérifications locales ignorées (bash introuvable) : la CI GitHub les fera."
+  exit 0
+fi
 cd sportner-mobile
 npx lint-staged
 npm run typecheck
