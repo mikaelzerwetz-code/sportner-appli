@@ -46,9 +46,9 @@ Le hook pre-commit (Husky) et la CI GitHub lancent les mêmes vérifications.
 
 ## Lancer l'app (Windows, Expo Go)
 
-- Le projet doit être **hors OneDrive** (copie de travail : `C:\Dev\sportner-appli`) : même en « Toujours
-  conserver sur cet appareil », Metro échoue (EINVAL readlink) sur les fichiers synchronisés par OneDrive.
-  Le lanceur refuse de démarrer depuis OneDrive.
+- Projet dans OneDrive : `sportner-mobile/metro.config.js` applique `metro/windowsCloudFilesFix.js`. Sous
+  Windows, `readdir` présente les fichiers OneDrive (reparse points cloud) comme des liens symboliques et
+  Metro plantait en `EINVAL: readlink` ; le correctif revérifie leur type avec `lstat`. Ne pas le retirer.
 - Double-clic sur `Lancer Sportner.bat` (racine du dépôt) : il installe les dépendances seulement si
   `package-lock.json` a changé (`npm ci`), puis lance `npx expo start --tunnel ngrok` (installe
   `@expo/ngrok` en global au premier lancement). Le tunnel évite les blocages réseau (Wi-Fi, pare-feu) : le
